@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>Protocol Documentation</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Ubuntu:400,700,400italic"/>
+    <style>
+      body {
+        width: 60em;
+        margin: 1em auto;
+        color: #222;
+        font-family: "Ubuntu", sans-serif;
+        padding-bottom: 4em;
+      }
+
+      h1 {
+        font-weight: normal;
+        border-bottom: 1px solid #aaa;
+        padding-bottom: 0.5ex;
+      }
+
+      h2 {
+        border-bottom: 1px solid #aaa;
+        padding-bottom: 0.5ex;
+        margin: 1.5em 0;
+      }
+
+      h3 {
+        font-weight: normal;
+        border-bottom: 1px solid #aaa;
+        padding-bottom: 0.5ex;
+      }
+
+      a {
+        text-decoration: none;
+        color: #567e25;
+      }
+
+      table {
+        width: 100%;
+        font-size: 80%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        font-weight: 700;
+        background-color: #dcdcdc;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #fbfbfb;
+      }
+
+      td {
+        border: 1px solid #ccc;
+        padding: 0.5ex 2ex;
+      }
+
+      td p {
+        text-indent: 1em;
+        margin: 0;
+      }
+
+      td p:nth-child(1) {
+        text-indent: 0;  
+      }
+
+       
+      .field-table td:nth-child(1) {  
+        width: 10em;
+      }
+      .field-table td:nth-child(2) {  
+        width: 10em;
+      }
+      .field-table td:nth-child(3) {  
+        width: 6em;
+      }
+      .field-table td:nth-child(4) {  
+        width: auto;
+      }
+
+       
+      .extension-table td:nth-child(1) {  
+        width: 10em;
+      }
+      .extension-table td:nth-child(2) {  
+        width: 10em;
+      }
+      .extension-table td:nth-child(3) {  
+        width: 10em;
+      }
+      .extension-table td:nth-child(4) {  
+        width: 5em;
+      }
+      .extension-table td:nth-child(5) {  
+        width: auto;
+      }
+
+       
+      .enum-table td:nth-child(1) {  
+        width: 10em;
+      }
+      .enum-table td:nth-child(2) {  
+        width: 10em;
+      }
+      .enum-table td:nth-child(3) {  
+        width: auto;
+      }
+
+       
+      .scalar-value-types-table tr {
+        height: 3em;
+      }
+
+       
+      #toc-container ul {
+        list-style-type: none;
+        padding-left: 1em;
+        line-height: 180%;
+        margin: 0;
+      }
+      #toc > li > a {
+        font-weight: bold;
+      }
+
+       
+      .file-heading {
+        width: 100%;
+        display: table;
+        border-bottom: 1px solid #aaa;
+        margin: 4em 0 1.5em 0;
+      }
+      .file-heading h2 {
+        border: none;
+        display: table-cell;
+      }
+      .file-heading a {
+        text-align: right;
+        display: table-cell;
+      }
+
+       
+      .badge {
+        width: 1.6em;
+        height: 1.6em;
+        display: inline-block;
+
+        line-height: 1.6em;
+        text-align: center;
+        font-weight: bold;
+        font-size: 60%;
+
+        color: #89ba48;
+        background-color: #dff0c8;
+
+        margin: 0.5ex 1em 0.5ex -1em;
+        border: 1px solid #fbfbfb;
+        border-radius: 1ex;
+      }
+    </style>
+
+    
+    <link rel="stylesheet" type="text/css" href="stylesheet.css"/>
+  </head>
+
+  <body>
+
+    <h1 id="title">Protocol Documentation</h1>
+
+    <h2>Table of Contents</h2>
+
+    <div id="toc-container">
+      <ul id="toc">
+        
+          
+          <li>
+            <a href="#api%2fv1%2falarm%2falarm.proto">api/v1/alarm/alarm.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.ConditionList"><span class="badge">M</span>ConditionList</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RuleDeleteReq"><span class="badge">M</span>RuleDeleteReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RuleDeleteRes"><span class="badge">M</span>RuleDeleteRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RuleSetReq"><span class="badge">M</span>RuleSetReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RuleSetRes"><span class="badge">M</span>RuleSetRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.AlarmRuleAPI"><span class="badge">S</span>AlarmRuleAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fenergy%2fmeter_read.proto">api/v1/energy/meter_read.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.CreateMeterReadReq"><span class="badge">M</span>CreateMeterReadReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.CreateMeterReadRes"><span class="badge">M</span>CreateMeterReadRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.DeleteMeterReadReq"><span class="badge">M</span>DeleteMeterReadReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.UpdateMeterReadReq"><span class="badge">M</span>UpdateMeterReadReq</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.MeterRead"><span class="badge">S</span>MeterRead</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fbase%2fv1%2fmanufacturer.proto">api/v1/base/v1/manufacturer.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.CreateManufacturerReq"><span class="badge">M</span>CreateManufacturerReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.CreateManufacturerRes"><span class="badge">M</span>CreateManufacturerRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.EmptyReq"><span class="badge">M</span>EmptyReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.EmptyRes"><span class="badge">M</span>EmptyRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetManufacturerInfo"><span class="badge">M</span>GetManufacturerInfo</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetManufacturerReq"><span class="badge">M</span>GetManufacturerReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetManufacturerRes"><span class="badge">M</span>GetManufacturerRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.BaseAPI"><span class="badge">S</span>BaseAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fbase%2fv1%2fdevice.proto">api/v1/base/v1/device.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.BatchDeviceControlOneReq"><span class="badge">M</span>BatchDeviceControlOneReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.Command"><span class="badge">M</span>Command</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.DeleteDeviceReq"><span class="badge">M</span>DeleteDeviceReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.DeleteDeviceRes"><span class="badge">M</span>DeleteDeviceRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.DeviceControlOneReq"><span class="badge">M</span>DeviceControlOneReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.DeviceControlOneRes"><span class="badge">M</span>DeviceControlOneRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetDeviceControlHistory"><span class="badge">M</span>GetDeviceControlHistory</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetDeviceControlHistoryReq"><span class="badge">M</span>GetDeviceControlHistoryReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetDeviceControlHistoryRes"><span class="badge">M</span>GetDeviceControlHistoryRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetRegisterHistory"><span class="badge">M</span>GetRegisterHistory</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetRegisterHistoryReq"><span class="badge">M</span>GetRegisterHistoryReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetRegisterHistoryRes"><span class="badge">M</span>GetRegisterHistoryRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetRegisterTemplateReq"><span class="badge">M</span>GetRegisterTemplateReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetRegisterTemplateRes"><span class="badge">M</span>GetRegisterTemplateRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.InstallDeviceReq"><span class="badge">M</span>InstallDeviceReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.InstallDeviceRes"><span class="badge">M</span>InstallDeviceRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RegisterDeviceInfo"><span class="badge">M</span>RegisterDeviceInfo</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RegisterDeviceReq"><span class="badge">M</span>RegisterDeviceReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.RegisterDeviceRes"><span class="badge">M</span>RegisterDeviceRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.UpdateFrequencyReq"><span class="badge">M</span>UpdateFrequencyReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.UpdateFrequencyRes"><span class="badge">M</span>UpdateFrequencyRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.DeviceAPI"><span class="badge">S</span>DeviceAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fbase%2fv1%2fsun.proto">api/v1/base/v1/sun.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.GetSunReq"><span class="badge">M</span>GetSunReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetSunRes"><span class="badge">M</span>GetSunRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.SunAPI"><span class="badge">S</span>SunAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fflow%2fdata.proto">api/v1/flow/data.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.CreateRealTimeDataReq"><span class="badge">M</span>CreateRealTimeDataReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.CreateRealTimeDataRes"><span class="badge">M</span>CreateRealTimeDataRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.ManualReadDataReq"><span class="badge">M</span>ManualReadDataReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.ManualReadDataRes"><span class="badge">M</span>ManualReadDataRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.RealTimeDataAPI"><span class="badge">S</span>RealTimeDataAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fstrategy%2fstrategy.proto">api/v1/strategy/strategy.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.DayTimeList"><span class="badge">M</span>DayTimeList</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.Preconditions"><span class="badge">M</span>Preconditions</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyCondition"><span class="badge">M</span>StrategyCondition</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyDeleteReq"><span class="badge">M</span>StrategyDeleteReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyDeleteRes"><span class="badge">M</span>StrategyDeleteRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyDeviceReq"><span class="badge">M</span>StrategyDeviceReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyDeviceRes"><span class="badge">M</span>StrategyDeviceRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategySetReq"><span class="badge">M</span>StrategySetReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategySetRes"><span class="badge">M</span>StrategySetRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyStatusReq"><span class="badge">M</span>StrategyStatusReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.StrategyStatusRes"><span class="badge">M</span>StrategyStatusRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.StrategyAPI"><span class="badge">S</span>StrategyAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#api%2fv1%2fbroker%2fbroker.proto">api/v1/broker/broker.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#v1.BindGatewayReq"><span class="badge">M</span>BindGatewayReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.BindGatewayRes"><span class="badge">M</span>BindGatewayRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.CreateBrokerReq"><span class="badge">M</span>CreateBrokerReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.CreateBrokerRes"><span class="badge">M</span>CreateBrokerRes</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.Gateway"><span class="badge">M</span>Gateway</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetBrokerList"><span class="badge">M</span>GetBrokerList</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetBrokerListReq"><span class="badge">M</span>GetBrokerListReq</a>
+                </li>
+              
+                <li>
+                  <a href="#v1.GetBrokerListRes"><span class="badge">M</span>GetBrokerListRes</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#v1.MqttBrokerAPI"><span class="badge">S</span>MqttBrokerAPI</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+        <li><a href="#scalar-value-types">Scalar Value Types</a></li>
+      </ul>
+    </div>
+
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/alarm/alarm.proto">api/v1/alarm/alarm.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.ConditionList">ConditionList</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>condition</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>条件（&gt;, &lt;, =, &lt;=, &gt;=） </p></td>
+                </tr>
+              
+                <tr>
+                  <td>conditionVal</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>值 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RuleDeleteReq">RuleDeleteReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>ruleId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ruleId </p></td>
+                </tr>
+              
+                <tr>
+                  <td>channelIds</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RuleDeleteRes">RuleDeleteRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.RuleSetReq">RuleSetReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelIds</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>paramCode</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>字段code </p></td>
+                </tr>
+              
+                <tr>
+                  <td>conditionList</td>
+                  <td><a href="#v1.ConditionList">ConditionList</a></td>
+                  <td>repeated</td>
+                  <td><p>告警条件 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ruleId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>规则id </p></td>
+                </tr>
+              
+                <tr>
+                  <td>startTime</td>
+                  <td><a href="#int64">int64</a></td>
+                  <td></td>
+                  <td><p>开始时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>endTime</td>
+                  <td><a href="#int64">int64</a></td>
+                  <td></td>
+                  <td><p>结束时间 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RuleSetRes">RuleSetRes</h3>
+        <p></p>
+
+        
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.AlarmRuleAPI">AlarmRuleAPI</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>AlarmRuleSet</td>
+                <td><a href="#v1.RuleSetReq">RuleSetReq</a></td>
+                <td><a href="#v1.RuleSetRes">RuleSetRes</a></td>
+                <td><p>@summary 设置告警规则</p></td>
+              </tr>
+            
+              <tr>
+                <td>AlarmRuleDelete</td>
+                <td><a href="#v1.RuleDeleteReq">RuleDeleteReq</a></td>
+                <td><a href="#v1.RuleDeleteRes">RuleDeleteRes</a></td>
+                <td><p>@summary 删除告警规则</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>AlarmRuleSet</td>
+                <td>POST</td>
+                <td>/api/v1/alarm/rule</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>AlarmRuleDelete</td>
+                <td>DELETE</td>
+                <td>/api/v1/alarm/rule</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/energy/meter_read.proto">api/v1/energy/meter_read.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.CreateMeterReadReq">CreateMeterReadReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>上次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preValue</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>上次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>下次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextValue</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>下次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>time</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>本次抄表时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>value</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>本次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>projectId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目id </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preEp</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>上次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ep</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>本次抄表读数 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextEp</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>下次抄表值 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.CreateMeterReadRes">CreateMeterReadRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.DeleteMeterReadReq">DeleteMeterReadReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>上次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>上次抄表值
+  float preValue = 3;
+下次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>time</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>下次抄表值
+  float nextValue = 5;
+本次抄表时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>projectId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目id </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.UpdateMeterReadReq">UpdateMeterReadReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>上次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preValue</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>上次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextTime</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>下次抄表时间 Y-m-d h:i:s格式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>nextValue</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>下次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>time</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p>本次抄表时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>value</td>
+                  <td><a href="#float">float</a></td>
+                  <td></td>
+                  <td><p>本次抄表值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>projectId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目id </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.MeterRead">MeterRead</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>CreateMeterRead</td>
+                <td><a href="#v1.CreateMeterReadReq">CreateMeterReadReq</a></td>
+                <td><a href="#v1.CreateMeterReadRes">CreateMeterReadRes</a></td>
+                <td><p>@summary 新增抄表记录</p></td>
+              </tr>
+            
+              <tr>
+                <td>DeleteMeterRead</td>
+                <td><a href="#v1.DeleteMeterReadReq">DeleteMeterReadReq</a></td>
+                <td><a href="#v1.CreateMeterReadRes">CreateMeterReadRes</a></td>
+                <td><p>@summary 删除抄表记录</p></td>
+              </tr>
+            
+              <tr>
+                <td>UpdateMeterRead</td>
+                <td><a href="#v1.CreateMeterReadReq">CreateMeterReadReq</a></td>
+                <td><a href="#v1.CreateMeterReadRes">CreateMeterReadRes</a></td>
+                <td><p>@summary 更新抄表记录</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>CreateMeterRead</td>
+                <td>POST</td>
+                <td>/api/v1/read</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>DeleteMeterRead</td>
+                <td>DELETE</td>
+                <td>/api/v1/read</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>UpdateMeterRead</td>
+                <td>PUT</td>
+                <td>/api/v1/read</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/base/v1/manufacturer.proto">api/v1/base/v1/manufacturer.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.CreateManufacturerReq">CreateManufacturerReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>flag</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>标识 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.CreateManufacturerRes">CreateManufacturerRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.EmptyReq">EmptyReq</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.EmptyRes">EmptyRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.GetManufacturerInfo">GetManufacturerInfo</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>id</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>生产厂家ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>厂家名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>flag</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>厂家标识 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetManufacturerReq">GetManufacturerReq</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.GetManufacturerRes">GetManufacturerRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>list</td>
+                  <td><a href="#v1.GetManufacturerInfo">GetManufacturerInfo</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.BaseAPI">BaseAPI</h3>
+        <p>@summary 基础配置API</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>GetManufacturer</td>
+                <td><a href="#v1.GetManufacturerReq">GetManufacturerReq</a></td>
+                <td><a href="#v1.GetManufacturerRes">GetManufacturerRes</a></td>
+                <td><p>@summary 获取云网关列表</p></td>
+              </tr>
+            
+              <tr>
+                <td>CreateManufacturer</td>
+                <td><a href="#v1.CreateManufacturerReq">CreateManufacturerReq</a></td>
+                <td><a href="#v1.CreateManufacturerRes">CreateManufacturerRes</a></td>
+                <td><p>@summary 新增云网关</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>GetManufacturer</td>
+                <td>GET</td>
+                <td>/api/v1/base/manufacturer/list</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>CreateManufacturer</td>
+                <td>POST</td>
+                <td>/api/v1/base/manufacturer</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/base/v1/device.proto">api/v1/base/v1/device.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.BatchDeviceControlOneReq">BatchDeviceControlOneReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>list</td>
+                  <td><a href="#v1.DeviceControlOneReq">DeviceControlOneReq</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.Command">Command</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>cmd</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>设备参数 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>value</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>设备值 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.DeleteDeviceReq">DeleteDeviceReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channelId </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.DeleteDeviceRes">DeleteDeviceRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.DeviceControlOneReq">DeviceControlOneReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>通道ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>command</td>
+                  <td><a href="#v1.Command">Command</a></td>
+                  <td></td>
+                  <td><p>设备命令 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>recordId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.DeviceControlOneRes">DeviceControlOneRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetDeviceControlHistory">GetDeviceControlHistory</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>通道ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>command</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>控制命令 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>value</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>控制值 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#int32">int32</a></td>
+                  <td></td>
+                  <td><p>状态 0 未响应 1 成功 2 失败 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>result</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>备注 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetDeviceControlHistoryReq">GetDeviceControlHistoryReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetDeviceControlHistoryRes">GetDeviceControlHistoryRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>list</td>
+                  <td><a href="#v1.GetDeviceControlHistory">GetDeviceControlHistory</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetRegisterHistory">GetRegisterHistory</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>注册状态 1 注册成功 2 安装成功 3 注册失败 4 安装失败 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>remark</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>备注 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>param</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>参数 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetRegisterHistoryReq">GetRegisterHistoryReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetRegisterHistoryRes">GetRegisterHistoryRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>list</td>
+                  <td><a href="#v1.GetRegisterHistory">GetRegisterHistory</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetRegisterTemplateReq">GetRegisterTemplateReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>manufacturer</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>厂家标识 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetRegisterTemplateRes">GetRegisterTemplateRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>file</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.InstallDeviceReq">InstallDeviceReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>prjId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>imei</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>imei 地址 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>port</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>端口号 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channelId </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.InstallDeviceRes">InstallDeviceRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RegisterDeviceInfo">RegisterDeviceInfo</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>设备ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>注册状态 1 成功 2 失败 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RegisterDeviceReq">RegisterDeviceReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>file</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>CSV文件 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.RegisterDeviceRes">RegisterDeviceRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.UpdateFrequencyReq">UpdateFrequencyReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channelId </p></td>
+                </tr>
+              
+                <tr>
+                  <td>interval</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>时间 单位分钟 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.UpdateFrequencyRes">UpdateFrequencyRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>messageId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>消息ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.DeviceAPI">DeviceAPI</h3>
+        <p>@summary 设备API</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>GetRegisterTemplate</td>
+                <td><a href="#v1.GetRegisterTemplateReq">GetRegisterTemplateReq</a></td>
+                <td><a href="#v1.GetRegisterTemplateRes">GetRegisterTemplateRes</a></td>
+                <td><p>@summary 获取设备注册模板</p></td>
+              </tr>
+            
+              <tr>
+                <td>RegisterDevice</td>
+                <td><a href="#v1.RegisterDeviceReq">RegisterDeviceReq</a></td>
+                <td><a href="#v1.RegisterDeviceRes">RegisterDeviceRes</a></td>
+                <td><p>@summary 设备注册</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetRegisterHistory</td>
+                <td><a href="#v1.GetRegisterHistoryReq">GetRegisterHistoryReq</a></td>
+                <td><a href="#v1.GetRegisterHistoryRes">GetRegisterHistoryRes</a></td>
+                <td><p>@summary 获取注册历史</p></td>
+              </tr>
+            
+              <tr>
+                <td>InstallDevice</td>
+                <td><a href="#v1.InstallDeviceReq">InstallDeviceReq</a></td>
+                <td><a href="#v1.InstallDeviceRes">InstallDeviceRes</a></td>
+                <td><p>@summary 安装设备</p></td>
+              </tr>
+            
+              <tr>
+                <td>DeleteDevice</td>
+                <td><a href="#v1.DeleteDeviceReq">DeleteDeviceReq</a></td>
+                <td><a href="#v1.DeleteDeviceRes">DeleteDeviceRes</a></td>
+                <td><p>@summary 删除设备</p></td>
+              </tr>
+            
+              <tr>
+                <td>DeviceControlOne</td>
+                <td><a href="#v1.DeviceControlOneReq">DeviceControlOneReq</a></td>
+                <td><a href="#v1.DeviceControlOneRes">DeviceControlOneRes</a></td>
+                <td><p>@summary 单个设备控制</p></td>
+              </tr>
+            
+              <tr>
+                <td>DeviceControlBatch</td>
+                <td><a href="#v1.BatchDeviceControlOneReq">BatchDeviceControlOneReq</a></td>
+                <td><a href="#v1.DeviceControlOneRes">DeviceControlOneRes</a></td>
+                <td><p>@summary 批量设备控制</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetDeviceControlHistory</td>
+                <td><a href="#v1.GetDeviceControlHistoryReq">GetDeviceControlHistoryReq</a></td>
+                <td><a href="#v1.GetDeviceControlHistoryRes">GetDeviceControlHistoryRes</a></td>
+                <td><p>@summary 获取设备控制历史</p></td>
+              </tr>
+            
+              <tr>
+                <td>UpdateFrequency</td>
+                <td><a href="#v1.UpdateFrequencyReq">UpdateFrequencyReq</a></td>
+                <td><a href="#v1.UpdateFrequencyRes">UpdateFrequencyRes</a></td>
+                <td><p>@summary 修改fAgent采集的频率</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>GetRegisterTemplate</td>
+                <td>GET</td>
+                <td>/api/v1/base/device/register/template</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>RegisterDevice</td>
+                <td>POST</td>
+                <td>/api/v1/base/device/register</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetRegisterHistory</td>
+                <td>GET</td>
+                <td>/api/v1/base/device/register/history</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>InstallDevice</td>
+                <td>PUT</td>
+                <td>/api/v1/base/device/install</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>DeleteDevice</td>
+                <td>DELETE</td>
+                <td>/api/v1/base/device/uninstall</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>DeviceControlOne</td>
+                <td>POST</td>
+                <td>/api/v1/base/device/control/one</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>DeviceControlBatch</td>
+                <td>POST</td>
+                <td>/api/v1/base/device/control/batch</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetDeviceControlHistory</td>
+                <td>GET</td>
+                <td>/api/v1/base/device/control/history</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>UpdateFrequency</td>
+                <td>POST</td>
+                <td>/api/v1/base/device/frequency</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/base/v1/sun.proto">api/v1/base/v1/sun.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.GetSunReq">GetSunReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>date</td>
+                  <td><a href="#google.protobuf.Timestamp">google.protobuf.Timestamp</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetSunRes">GetSunRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>sunRaise</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>sunDown</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.SunAPI">SunAPI</h3>
+        <p>@summary 日出日落</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>GetSun</td>
+                <td><a href="#v1.GetSunReq">GetSunReq</a></td>
+                <td><a href="#v1.GetSunRes">GetSunRes</a></td>
+                <td><p>@summary 获取当前项目日起日落</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>GetSun</td>
+                <td>GET</td>
+                <td>/api/v1/base/sun</td>
+                <td></td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/flow/data.proto">api/v1/flow/data.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.CreateRealTimeDataReq">CreateRealTimeDataReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>databaseName</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>数据库名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>channel</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>实时数据 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>date</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>projectId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目ID </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.CreateRealTimeDataRes">CreateRealTimeDataRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.ManualReadDataReq">ManualReadDataReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>databaseName</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>数据库名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>channel</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channel </p></td>
+                </tr>
+              
+                <tr>
+                  <td>sql</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>sql </p></td>
+                </tr>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>实时数据 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>date</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>projectId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>项目ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>tag</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>tag </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.ManualReadDataRes">ManualReadDataRes</h3>
+        <p></p>
+
+        
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.RealTimeDataAPI">RealTimeDataAPI</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>CreateRealTimeData</td>
+                <td><a href="#v1.CreateRealTimeDataReq">CreateRealTimeDataReq</a></td>
+                <td><a href="#v1.CreateRealTimeDataRes">CreateRealTimeDataRes</a></td>
+                <td><p>@summary 新增实时数据</p></td>
+              </tr>
+            
+              <tr>
+                <td>ManualReadData</td>
+                <td><a href="#v1.ManualReadDataReq">ManualReadDataReq</a></td>
+                <td><a href="#v1.ManualReadDataRes">ManualReadDataRes</a></td>
+                <td><p>@summary 新增手工抄表实时数据</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>CreateRealTimeData</td>
+                <td>POST</td>
+                <td>/api/v1/flow/data/new</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>ManualReadData</td>
+                <td>POST</td>
+                <td>/api/v1/flow/data/manual-read</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/strategy/strategy.proto">api/v1/strategy/strategy.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.DayTimeList">DayTimeList</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>dayStartTime</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>开启时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>dayEndTime</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>关闭时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>startType</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>开启类型 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>endType</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>关闭类型 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.Preconditions">Preconditions</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>channelId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>channelId </p></td>
+                </tr>
+              
+                <tr>
+                  <td>param</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>参数 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>paramValLeft</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>参数设置Left </p></td>
+                </tr>
+              
+                <tr>
+                  <td>paramValRight</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>参数设置Right </p></td>
+                </tr>
+              
+                <tr>
+                  <td>operator</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>运算符 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategyCondition">StrategyCondition</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>executeFrequency</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>执行时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>preconditions</td>
+                  <td><a href="#v1.Preconditions">Preconditions</a></td>
+                  <td>repeated</td>
+                  <td><p>前置条件 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategyDeleteReq">StrategyDeleteReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>strategyId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>strategyId </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategyDeleteRes">StrategyDeleteRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.StrategyDeviceReq">StrategyDeviceReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>strategyId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>strategy </p></td>
+                </tr>
+              
+                <tr>
+                  <td>deviceList</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>device </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategyDeviceRes">StrategyDeviceRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.StrategySetReq">StrategySetReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>strategyId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>策略id </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>策略名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>executionTime</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>启用日期 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>planStart</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>开始时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>planEnd</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>结束时间 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>param</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>参数 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>repeatMode</td>
+                  <td><a href="#int32">int32</a></td>
+                  <td></td>
+                  <td><p>重复模式 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>planFrequency</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>计划频次 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>dayTimeList</td>
+                  <td><a href="#v1.DayTimeList">DayTimeList</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+                <tr>
+                  <td>conditions</td>
+                  <td><a href="#v1.StrategyCondition">StrategyCondition</a></td>
+                  <td></td>
+                  <td><p>条件 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategySetRes">StrategySetRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.StrategyStatusReq">StrategyStatusReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>strategyId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>strategy </p></td>
+                </tr>
+              
+                <tr>
+                  <td>status</td>
+                  <td><a href="#int32">int32</a></td>
+                  <td></td>
+                  <td><p>status </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.StrategyStatusRes">StrategyStatusRes</h3>
+        <p></p>
+
+        
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.StrategyAPI">StrategyAPI</h3>
+        <p></p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>StrategySet</td>
+                <td><a href="#v1.StrategySetReq">StrategySetReq</a></td>
+                <td><a href="#v1.StrategySetRes">StrategySetRes</a></td>
+                <td><p>@summary 新增、修改运行策略</p></td>
+              </tr>
+            
+              <tr>
+                <td>StrategyDevice</td>
+                <td><a href="#v1.StrategyDeviceReq">StrategyDeviceReq</a></td>
+                <td><a href="#v1.StrategyDeviceRes">StrategyDeviceRes</a></td>
+                <td><p>@summary 关联设备</p></td>
+              </tr>
+            
+              <tr>
+                <td>StrategyStatus</td>
+                <td><a href="#v1.StrategyStatusReq">StrategyStatusReq</a></td>
+                <td><a href="#v1.StrategyStatusRes">StrategyStatusRes</a></td>
+                <td><p>@summary 开启/关闭运行策略</p></td>
+              </tr>
+            
+              <tr>
+                <td>StrategyDelete</td>
+                <td><a href="#v1.StrategyDeleteReq">StrategyDeleteReq</a></td>
+                <td><a href="#v1.StrategyDeleteRes">StrategyDeleteRes</a></td>
+                <td><p>@summary 删除运行策略</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>StrategySet</td>
+                <td>POST</td>
+                <td>/api/v1/strategy</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>StrategyDevice</td>
+                <td>POST</td>
+                <td>/api/v1/strategy/device</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>StrategyStatus</td>
+                <td>POST</td>
+                <td>/api/v1/strategy/status</td>
+                <td>*</td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>StrategyDelete</td>
+                <td>DELETE</td>
+                <td>/api/v1/strategy</td>
+                <td>*</td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="api/v1/broker/broker.proto">api/v1/broker/broker.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="v1.BindGatewayReq">BindGatewayReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>brokerId</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>BrokerID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关标识 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.BindGatewayRes">BindGatewayRes</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.CreateBrokerReq">CreateBrokerReq</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>名字 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>clientID</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>clientID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ip</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>IP 或者域名地址 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>port</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>端口号 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>location</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>安装位置 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.CreateBrokerRes">CreateBrokerRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>file</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.Gateway">Gateway</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>网关名称 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>flag</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>厂家标识 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetBrokerList">GetBrokerList</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>ip</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>IP 或者域名地址 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>port</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>端口号 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>location</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>安装位置 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>名字 </p></td>
+                </tr>
+              
+                <tr>
+                  <td>clientID</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>clientID </p></td>
+                </tr>
+              
+                <tr>
+                  <td>gateway</td>
+                  <td><a href="#v1.Gateway">Gateway</a></td>
+                  <td>repeated</td>
+                  <td><p>生产厂家 </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="v1.GetBrokerListReq">GetBrokerListReq</h3>
+        <p></p>
+
+        
+
+        
+      
+        <h3 id="v1.GetBrokerListRes">GetBrokerListRes</h3>
+        <p></p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>list</td>
+                  <td><a href="#v1.GetBrokerList">GetBrokerList</a></td>
+                  <td>repeated</td>
+                  <td><p> </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="v1.MqttBrokerAPI">MqttBrokerAPI</h3>
+        <p>@summary MqttBrokerAPI</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>CreateBroker</td>
+                <td><a href="#v1.CreateBrokerReq">CreateBrokerReq</a></td>
+                <td><a href="#v1.CreateBrokerRes">CreateBrokerRes</a></td>
+                <td><p>@summary 新增Broker</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetBrokerList</td>
+                <td><a href="#v1.GetBrokerListReq">GetBrokerListReq</a></td>
+                <td><a href="#v1.GetBrokerListRes">GetBrokerListRes</a></td>
+                <td><p>@summary 获取Broker列表</p></td>
+              </tr>
+            
+              <tr>
+                <td>BindGateway</td>
+                <td><a href="#v1.BindGatewayReq">BindGatewayReq</a></td>
+                <td><a href="#v1.BindGatewayRes">BindGatewayRes</a></td>
+                <td><p>@summary 绑定网关</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+          
+          
+          <h4>Methods with HTTP bindings</h4>
+          <table>
+            <thead>
+              <tr>
+                <td>Method Name</td>
+                <td>Method</td>
+                <td>Pattern</td>
+                <td>Body</td>
+              </tr>
+            </thead>
+            <tbody>
+            
+              
+              
+              <tr>
+                <td>CreateBroker</td>
+                <td>POST</td>
+                <td>/api/v1/broker</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>GetBrokerList</td>
+                <td>GET</td>
+                <td>/api/v1/broker/list</td>
+                <td></td>
+              </tr>
+              
+            
+              
+              
+              <tr>
+                <td>BindGateway</td>
+                <td>PUT</td>
+                <td>/api/v1/broker/gateway</td>
+                <td></td>
+              </tr>
+              
+            
+            </tbody>
+          </table>
+          
+        
+    
+
+    <h2 id="scalar-value-types">Scalar Value Types</h2>
+    <table class="scalar-value-types-table">
+      <thead>
+        <tr><td>.proto Type</td><td>Notes</td><td>C++</td><td>Java</td><td>Python</td><td>Go</td><td>C#</td><td>PHP</td><td>Ruby</td></tr>
+      </thead>
+      <tbody>
+        
+          <tr id="double">
+            <td>double</td>
+            <td></td>
+            <td>double</td>
+            <td>double</td>
+            <td>float</td>
+            <td>float64</td>
+            <td>double</td>
+            <td>float</td>
+            <td>Float</td>
+          </tr>
+        
+          <tr id="float">
+            <td>float</td>
+            <td></td>
+            <td>float</td>
+            <td>float</td>
+            <td>float</td>
+            <td>float32</td>
+            <td>float</td>
+            <td>float</td>
+            <td>Float</td>
+          </tr>
+        
+          <tr id="int32">
+            <td>int32</td>
+            <td>Uses variable-length encoding. Inefficient for encoding negative numbers – if your field is likely to have negative values, use sint32 instead.</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>int</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>integer</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="int64">
+            <td>int64</td>
+            <td>Uses variable-length encoding. Inefficient for encoding negative numbers – if your field is likely to have negative values, use sint64 instead.</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>int/long</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>integer/string</td>
+            <td>Bignum</td>
+          </tr>
+        
+          <tr id="uint32">
+            <td>uint32</td>
+            <td>Uses variable-length encoding.</td>
+            <td>uint32</td>
+            <td>int</td>
+            <td>int/long</td>
+            <td>uint32</td>
+            <td>uint</td>
+            <td>integer</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="uint64">
+            <td>uint64</td>
+            <td>Uses variable-length encoding.</td>
+            <td>uint64</td>
+            <td>long</td>
+            <td>int/long</td>
+            <td>uint64</td>
+            <td>ulong</td>
+            <td>integer/string</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="sint32">
+            <td>sint32</td>
+            <td>Uses variable-length encoding. Signed int value. These more efficiently encode negative numbers than regular int32s.</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>int</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>integer</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="sint64">
+            <td>sint64</td>
+            <td>Uses variable-length encoding. Signed int value. These more efficiently encode negative numbers than regular int64s.</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>int/long</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>integer/string</td>
+            <td>Bignum</td>
+          </tr>
+        
+          <tr id="fixed32">
+            <td>fixed32</td>
+            <td>Always four bytes. More efficient than uint32 if values are often greater than 2^28.</td>
+            <td>uint32</td>
+            <td>int</td>
+            <td>int</td>
+            <td>uint32</td>
+            <td>uint</td>
+            <td>integer</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="fixed64">
+            <td>fixed64</td>
+            <td>Always eight bytes. More efficient than uint64 if values are often greater than 2^56.</td>
+            <td>uint64</td>
+            <td>long</td>
+            <td>int/long</td>
+            <td>uint64</td>
+            <td>ulong</td>
+            <td>integer/string</td>
+            <td>Bignum</td>
+          </tr>
+        
+          <tr id="sfixed32">
+            <td>sfixed32</td>
+            <td>Always four bytes.</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>int</td>
+            <td>int32</td>
+            <td>int</td>
+            <td>integer</td>
+            <td>Bignum or Fixnum (as required)</td>
+          </tr>
+        
+          <tr id="sfixed64">
+            <td>sfixed64</td>
+            <td>Always eight bytes.</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>int/long</td>
+            <td>int64</td>
+            <td>long</td>
+            <td>integer/string</td>
+            <td>Bignum</td>
+          </tr>
+        
+          <tr id="bool">
+            <td>bool</td>
+            <td></td>
+            <td>bool</td>
+            <td>boolean</td>
+            <td>boolean</td>
+            <td>bool</td>
+            <td>bool</td>
+            <td>boolean</td>
+            <td>TrueClass/FalseClass</td>
+          </tr>
+        
+          <tr id="string">
+            <td>string</td>
+            <td>A string must always contain UTF-8 encoded or 7-bit ASCII text.</td>
+            <td>string</td>
+            <td>String</td>
+            <td>str/unicode</td>
+            <td>string</td>
+            <td>string</td>
+            <td>string</td>
+            <td>String (UTF-8)</td>
+          </tr>
+        
+          <tr id="bytes">
+            <td>bytes</td>
+            <td>May contain any arbitrary sequence of bytes.</td>
+            <td>string</td>
+            <td>ByteString</td>
+            <td>str</td>
+            <td>[]byte</td>
+            <td>ByteString</td>
+            <td>string</td>
+            <td>String (ASCII-8BIT)</td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </body>
+</html>
+

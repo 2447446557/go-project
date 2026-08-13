@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+message GetSunReq {
+  google.protobuf.Timestamp date = 1[ (gogoproto.stdtime) = true];
+}
+
+message GetSunRes {
+  string sunRaise = 1;
+  string sunDown = 2;
+}
+
+// @summary 日出日落
+service SunAPI {
+  // @summary 获取当前项目日起日落
+  rpc GetSun(GetSunReq) returns (GetSunRes) {
+    option (google.api.http) = {
+      get : '/api/v1/base/sun',
+    };
+  }
+}

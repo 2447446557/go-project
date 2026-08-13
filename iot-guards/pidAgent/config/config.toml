@@ -1,0 +1,33 @@
+log="DEBUG"
+
+[pid]
+
+#检测channel id
+cvChannel="21002011010"
+#控制channel id
+svChannel="21002017002"
+#比例系数，整数保存（除以100，两位小数）
+Kp=50
+#积分系数，整数保存（除以100，两位小数）
+Ki=50
+#微分系数，整数保存（除以100，两位小数）
+Kd=30
+#采样周期，秒
+Ts=5
+
+#输出上限
+outHighLimit=100
+#输出下限
+outLowLimit=0
+#精度
+precision=0.01
+tempPrecision=2
+# 目标值
+Sv = 400
+
+[mbserver]
+serverURL = "127.0.0.1:8502"
+
+[redis]
+default = "127.0.0.1:6379,0"
+session = "127.0.0.1:6379,1"

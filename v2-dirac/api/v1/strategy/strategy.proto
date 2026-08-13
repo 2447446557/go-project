@@ -1,0 +1,175 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "google/api/annotations.proto";
+
+message DayTimeList {
+  // 开启时间
+  string dayStartTime = 1;
+  // 关闭时间
+  string dayEndTime = 2;
+  // 开启类型
+  string startType = 3;
+  // 关闭类型
+  string endType = 4;
+}
+
+message DayTimeListNew {
+  // 开启时间
+  string dayStartTime = 1;
+  // 开启类型
+  string startType = 2;
+  // 控制命令（json字符串）
+  string param = 3;
+}
+
+message Preconditions {
+  // channelId
+  string channelId = 1;
+  // 参数
+  string param = 2;
+  // 参数设置Left
+  string paramValLeft = 3;
+  // 参数设置Right
+  string paramValRight = 4;
+  // 运算符
+  string operator = 5;
+}
+
+message StrategyCondition {
+  // 执行时间
+  uint32 executeFrequency = 1;
+  // 前置条件
+  repeated  Preconditions  preconditions= 2;
+}
+
+message StrategyConditionNew {
+  // 执行时间
+  uint32 executeFrequency = 1;
+  // 前置条件
+  repeated  Preconditions  preconditions= 2;
+  // 判断条件
+  uint32 judgingCondition = 3;
+}
+
+
+message StrategySetReq {
+  // 策略id
+  string strategyId = 1;
+  // 策略名称
+  string name = 2;
+  // 启用日期
+  string executionTime = 3;
+  // 开始时间
+  string planStart = 4;
+  // 结束时间
+  string planEnd = 5;
+  // 参数
+  string param = 6;
+  // 重复模式
+  int32 repeatMode = 7;
+  // 计划频次
+  string planFrequency = 8;
+
+  repeated DayTimeList dayTimeList =9;
+  // 条件
+  StrategyCondition conditions = 10;
+}
+
+message StrategySetNewReq {
+  // 策略id
+  string strategyId = 1;
+  // 策略名称
+  string name = 2;
+  // 启用日期
+  string executionTime = 3;
+  // 开始时间
+  string planStart = 4;
+  // 结束时间
+  string planEnd = 5;
+  // 重复模式
+  int32 repeatMode = 6;
+  // 计划频次
+  string planFrequency = 7;
+
+  repeated DayTimeListNew dayTimeList =8;
+  // 条件
+  StrategyConditionNew conditions = 9;
+}
+
+message StrategySetRes {
+}
+
+message StrategyDeviceReq {
+  // strategy
+  string strategyId = 1;
+  // device
+  string deviceList = 2;
+}
+
+message StrategyDeviceRes {
+
+}
+
+message StrategyStatusReq {
+  // strategy
+  string strategyId = 1;
+  // status
+  int32 status = 2;
+}
+
+message StrategyStatusRes {
+
+}
+
+message StrategyDeleteReq {
+  // strategyId
+  string strategyId = 1;
+}
+
+message StrategyDeleteRes {
+
+}
+
+service StrategyAPI {
+  // @summary 新增、修改运行策略
+  rpc StrategySet(StrategySetReq) returns (StrategySetRes) {
+    option (google.api.http) = {
+      post : '/api/v1/strategyold',
+      body : '*'
+    };
+  }
+
+  // @summary 新增、修改运行策略新版
+  rpc StrategySetNew(StrategySetNewReq) returns (StrategySetRes) {
+    option (google.api.http) = {
+      post : '/api/v1/strategy',
+      body : '*'
+    };
+  }
+
+  // @summary 关联设备
+  rpc StrategyDevice(StrategyDeviceReq) returns (StrategyDeviceRes) {
+    option (google.api.http) = {
+      post : '/api/v1/strategy/device',
+      body : '*'
+    };
+  }
+
+  // @summary 开启/关闭运行策略
+  rpc StrategyStatus(StrategyStatusReq) returns (StrategyStatusRes) {
+    option (google.api.http) = {
+      post : '/api/v1/strategy/status',
+      body : '*'
+    };
+  }
+
+  // @summary 删除运行策略
+  rpc StrategyDelete(StrategyDeleteReq) returns (StrategyDeleteRes) {
+    option (google.api.http) = {
+      delete : '/api/v1/strategy',
+      body : '*'
+    };
+  }
+}

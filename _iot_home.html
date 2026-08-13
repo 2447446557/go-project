@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物联网定义表 V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-modern fixed-top">
+    <div class="container-fluid container-lg">
+      <a class="navbar-brand fw-600" href="/device-types">物联网定义表</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="展开菜单">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/device-types">设备类型</a>
+          </li>
+          
+        </ul>
+        <ul class="navbar-nav">
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/login">登录</a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+    
+<div class="list-page-wrap">
+  <div class="list-page-head">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h4 mb-0">设备类型列表</h1>
+      
+    </div>
+    
+    <form method="get" action="/device-types" class="mb-3 bg-light py-2 rounded shadow-sm">
+      <input type="hidden" name="per_page" value="20">
+      <div class="row g-2">
+        <div class="col-md-8">
+          <input type="search" name="q" value="" class="form-control" placeholder="ID 或设备名称">
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-primary">搜索</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="list-page-body">
+  
+  <div class="table-responsive table-max-height d-none d-lg-block">
+  <table class="table table-striped table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>设备代号</th>
+        <th>设备名称</th>
+        <th>状态字段数</th>
+        <th>控制命令数</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td>1</td>
+        <td>tr_ra</td>
+        <td>制冷机组 </td>
+        <td>49</td>
+        <td>6</td>
+        <td>
+          <a href="/device-types/1" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>2</td>
+        <td>tr_pump</td>
+        <td>循环泵</td>
+        <td>17</td>
+        <td>6</td>
+        <td>
+          <a href="/device-types/2" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>3</td>
+        <td>tr_ct</td>
+        <td>风机/冷却塔风机</td>
+        <td>14</td>
+        <td>4</td>
+        <td>
+          <a href="/device-types/3" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>5</td>
+        <td>tr_ter</td>
+        <td>新风空调机组</td>
+        <td>14</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/5" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>11</td>
+        <td>tr_te</td>
+        <td>温度传感器</td>
+        <td>4</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/11" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>12</td>
+        <td>tr_ps</td>
+        <td>压力传感器</td>
+        <td>4</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/12" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>13</td>
+        <td>tr_th</td>
+        <td>温湿度传感器</td>
+        <td>5</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/13" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>14</td>
+        <td>tr_fw</td>
+        <td>流量计</td>
+        <td>7</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/14" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>15</td>
+        <td>tr_gj</td>
+        <td>冷热量计</td>
+        <td>8</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/15" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>16</td>
+        <td>tr_wm</td>
+        <td>水表</td>
+        <td>5</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/16" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>17</td>
+        <td>tr_ev</td>
+        <td>电动阀（调节型）</td>
+        <td>11</td>
+        <td>6</td>
+        <td>
+          <a href="/device-types/17" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>18</td>
+        <td>tr_inv</td>
+        <td>变频器</td>
+        <td>11</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/18" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>19</td>
+        <td>tr_is</td>
+        <td>光照度传感器</td>
+        <td>4</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/19" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>20</td>
+        <td>tr_sd</td>
+        <td>烟雾报警器</td>
+        <td>4</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/20" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>21</td>
+        <td>tr_pd</td>
+        <td>三相多功能电表</td>
+        <td>43</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/21" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>22</td>
+        <td>tr_pa3</td>
+        <td>三相数显电流表</td>
+        <td>7</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/22" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>23</td>
+        <td>tr_pa</td>
+        <td>单相数显电流表</td>
+        <td>5</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/23" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>24</td>
+        <td>tr_pu3</td>
+        <td>三相数显电压表</td>
+        <td>7</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/24" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>25</td>
+        <td>tr_pu</td>
+        <td>单相数显电压表</td>
+        <td>5</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/25" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td>26</td>
+        <td>tr_dts</td>
+        <td>三相电能表</td>
+        <td>12</td>
+        <td>0</td>
+        <td>
+          <a href="/device-types/26" class="btn btn-sm btn-outline-primary">查看</a>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+
+<div class="d-lg-none">
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">制冷机组 </h5>
+      <p class="card-text text-muted small">tr_ra</p>
+      <p class="card-text small">状态字段：49 个 · 控制命令：6 个</p>
+      <a href="/device-types/1" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">循环泵</h5>
+      <p class="card-text text-muted small">tr_pump</p>
+      <p class="card-text small">状态字段：17 个 · 控制命令：6 个</p>
+      <a href="/device-types/2" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">风机/冷却塔风机</h5>
+      <p class="card-text text-muted small">tr_ct</p>
+      <p class="card-text small">状态字段：14 个 · 控制命令：4 个</p>
+      <a href="/device-types/3" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">新风空调机组</h5>
+      <p class="card-text text-muted small">tr_ter</p>
+      <p class="card-text small">状态字段：14 个 · 控制命令：0 个</p>
+      <a href="/device-types/5" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">温度传感器</h5>
+      <p class="card-text text-muted small">tr_te</p>
+      <p class="card-text small">状态字段：4 个 · 控制命令：0 个</p>
+      <a href="/device-types/11" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">压力传感器</h5>
+      <p class="card-text text-muted small">tr_ps</p>
+      <p class="card-text small">状态字段：4 个 · 控制命令：0 个</p>
+      <a href="/device-types/12" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">温湿度传感器</h5>
+      <p class="card-text text-muted small">tr_th</p>
+      <p class="card-text small">状态字段：5 个 · 控制命令：0 个</p>
+      <a href="/device-types/13" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">流量计</h5>
+      <p class="card-text text-muted small">tr_fw</p>
+      <p class="card-text small">状态字段：7 个 · 控制命令：0 个</p>
+      <a href="/device-types/14" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">冷热量计</h5>
+      <p class="card-text text-muted small">tr_gj</p>
+      <p class="card-text small">状态字段：8 个 · 控制命令：0 个</p>
+      <a href="/device-types/15" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">水表</h5>
+      <p class="card-text text-muted small">tr_wm</p>
+      <p class="card-text small">状态字段：5 个 · 控制命令：0 个</p>
+      <a href="/device-types/16" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">电动阀（调节型）</h5>
+      <p class="card-text text-muted small">tr_ev</p>
+      <p class="card-text small">状态字段：11 个 · 控制命令：6 个</p>
+      <a href="/device-types/17" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">变频器</h5>
+      <p class="card-text text-muted small">tr_inv</p>
+      <p class="card-text small">状态字段：11 个 · 控制命令：0 个</p>
+      <a href="/device-types/18" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">光照度传感器</h5>
+      <p class="card-text text-muted small">tr_is</p>
+      <p class="card-text small">状态字段：4 个 · 控制命令：0 个</p>
+      <a href="/device-types/19" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">烟雾报警器</h5>
+      <p class="card-text text-muted small">tr_sd</p>
+      <p class="card-text small">状态字段：4 个 · 控制命令：0 个</p>
+      <a href="/device-types/20" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">三相多功能电表</h5>
+      <p class="card-text text-muted small">tr_pd</p>
+      <p class="card-text small">状态字段：43 个 · 控制命令：0 个</p>
+      <a href="/device-types/21" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">三相数显电流表</h5>
+      <p class="card-text text-muted small">tr_pa3</p>
+      <p class="card-text small">状态字段：7 个 · 控制命令：0 个</p>
+      <a href="/device-types/22" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">单相数显电流表</h5>
+      <p class="card-text text-muted small">tr_pa</p>
+      <p class="card-text small">状态字段：5 个 · 控制命令：0 个</p>
+      <a href="/device-types/23" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">三相数显电压表</h5>
+      <p class="card-text text-muted small">tr_pu3</p>
+      <p class="card-text small">状态字段：7 个 · 控制命令：0 个</p>
+      <a href="/device-types/24" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">单相数显电压表</h5>
+      <p class="card-text text-muted small">tr_pu</p>
+      <p class="card-text small">状态字段：5 个 · 控制命令：0 个</p>
+      <a href="/device-types/25" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">三相电能表</h5>
+      <p class="card-text text-muted small">tr_dts</p>
+      <p class="card-text small">状态字段：12 个 · 控制命令：0 个</p>
+      <a href="/device-types/26" class="btn btn-sm btn-primary">查看详情</a>
+      
+    </div>
+  </div>
+  
+</div>
+  </div>
+
+  
+  <div class="list-page-foot">
+<nav class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div class="d-flex align-items-center gap-1">
+    
+    <ul class="pagination pagination-sm mb-0">
+      <li class="page-item disabled">
+        <span class="page-link" aria-label="上一页">&laquo;</span>
+      </li>
+      
+      <li class="page-item active">
+        <a class="page-link" href="?page=1&amp;per_page=20">1</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=2&amp;per_page=20">2</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=3&amp;per_page=20">3</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=4&amp;per_page=20">4</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=5&amp;per_page=20">5</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=6&amp;per_page=20">6</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=7&amp;per_page=20">7</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=8&amp;per_page=20">8</a>
+      </li>
+      
+      <li class="page-item ">
+        <a class="page-link" href="?page=2&amp;per_page=20" aria-label="下一页">&raquo;</a>
+      </li>
+    </ul>
+    
+  </div>
+  <div class="dropdown">
+    <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" id="perPageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+      20 条/页
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="perPageDropdown">
+      
+      <li><a class="dropdown-item " href="?page=1&amp;per_page=10">10 条/页</a></li>
+      
+      <li><a class="dropdown-item active" href="?page=1&amp;per_page=20">20 条/页</a></li>
+      
+      <li><a class="dropdown-item " href="?page=1&amp;per_page=50">50 条/页</a></li>
+      
+      <li><a class="dropdown-item " href="?page=1&amp;per_page=100">100 条/页</a></li>
+      
+    </ul>
+  </div>
+</nav>
+  </div>
+</div>
+
+
+<div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="importModalLabel">批量导入设备类型</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+      </div>
+      <form method="post" action="/device-types/import" id="importForm">
+        <input type="hidden" name="page" value="1">
+        <input type="hidden" name="per_page" value="20">
+        <input type="hidden" name="q" value="">
+        <div class="modal-body">
+          <p class="text-muted small mb-2">1. 点击下方下载 Excel 模板</p>
+          <p class="mb-3">
+            <a href="/device-types/import/template" class="btn btn-sm btn-outline-primary" download="设备类型导入模板.csv">下载模板</a>
+          </p>
+          <p class="text-muted small mb-2">2. 在 Excel 中填写数据后，<strong>复制表格区域</strong>（含表头）</p>
+          <p class="text-muted small mb-2">3. 粘贴到下方框内（列之间为 Tab 分隔）</p>
+          <div class="mb-0">
+            <textarea name="paste_data" class="form-control font-monospace" rows="12" placeholder="请粘贴 Excel 中复制的内容，例如：&#10;设备代号	设备名称	设备描述&#10;tr_ra	制冷机组	"></textarea>
+            <div class="form-text">提示：因本地 Excel 保存后可能加密，请直接复制后粘贴，不要上传文件</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="submit" class="btn btn-primary">导入</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="publishModal" tabindex="-1" aria-labelledby="publishModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="publishModalLabel">发布新版</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+      </div>
+      <form id="publishForm" method="post" action="">
+        <div class="modal-body">
+          <input type="hidden" name="page" id="publishPage">
+          <input type="hidden" name="per_page" id="publishPerPage">
+          <input type="hidden" name="q" id="publishQ">
+          <div class="mb-3">
+            <label for="publishVersion" class="form-label">版本号 <span class="text-danger">*</span></label>
+            <input type="text" name="version" class="form-control" id="publishVersion" placeholder="如 1.0.1" required>
+            <div class="form-text" id="publishVersionHint">请输入新版本号</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+          <button type="submit" class="btn btn-success">发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('publishModal');
+  if (!el) return;
+  el.addEventListener('show.bs.modal', function(e) {
+    var btn = e.relatedTarget;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var page = btn.getAttribute('data-page') || '1';
+    var perPage = btn.getAttribute('data-per-page') || '20';
+    var q = btn.getAttribute('data-q') || '';
+    var cur = btn.getAttribute('data-version') || '';
+    document.getElementById('publishForm').action = '/device-types/' + id + '/publish';
+    document.getElementById('publishPage').value = page;
+    document.getElementById('publishPerPage').value = perPage;
+    document.getElementById('publishQ').value = q;
+    document.getElementById('publishVersion').value = '';
+    document.getElementById('publishVersion').placeholder = '如 1.0.1';
+    document.getElementById('publishVersionHint').textContent = cur ? '当前版本：' + cur : '请输入新版本号';
+  });
+})();
+</script>
+
+  </main>
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

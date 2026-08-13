@@ -1,0 +1,194 @@
+paragraphs=167 tables=6
+0	Normal	表计/现场设备
+1	Normal	    │
+2	Normal	    ├─ messier（RS485/Modbus/物模型）──MQTT STT──┐
+3	Normal	    ├─ usrAgent / zjhcAgent ────────────────MQTT──┤
+4	Normal	    ├─ ant Hook（第三方主题改写）────────MQTT────┤
+5	Normal	    └─ nbAgent（TCP/NB）──HTTP/NSQ───────────────┤（部分旁路）
+6	Normal	                                                  ▼
+7	Normal	                                            ant MQTT Broker
+8	Normal	                                                  ▼
+9	Normal	                                            mqSttAgent5
+10	Normal	                                     ┌────────────┼────────────┐
+11	Normal	                                     ▼            ▼            ▼
+12	Normal	                                  InfluxDB      Redis      MySQL(data_lost)
+13	Normal	                                     │            │
+14	Normal	          ┌──────────────────────────┼────────────┤
+15	Normal	          ▼                          ▼            ▼
+16	Normal	     fluxAgent              clearFluxAgent*    v2-dirac
+17	Normal	   (小时能耗提交)            (清洗/异常标记)   (API/抄表/策略/告警)
+18	Normal	          │                          │            │
+19	Normal	          └──────────HTTP────────────┴──读已入库数据──┘
+21	Heading 2	一、生产主链路（11）
+23	Heading 2	二、运维 / 工具（8）
+26	Heading 2	1. messier — 16 口边缘物联网关
+27	Normal (Web)	负责： 现场轮询表计/传感器，物模型解析与报警，管理 UI，MQTT 上报；并提供 ModbusTCP Server 供 PLC 读缓存/写控制。
+28	Normal (Web)	主逻辑：
+29	Normal	加载采集接口、节点、TSL、上报规则
+30	Normal	按周期入队读变量 → 组帧发送 → 收包解析
+31	Normal	校验通过才更新内存属性
+32	Normal	定时/条件上报 → 拼 STT → MQTT
+33	Normal	PLC 经 Modbus 映射读写网关缓存
+35	Heading 2	2. messier-server — 网关配套后台
+主逻辑： HTTP CRUD + 鉴权；不参与抄表数据面。
+37	Heading 2	3. ant — MQTT Broker
+38	Normal (Web)	负责： 自建 MQTT；发布钩子把第三方协议改成统一 realTimeData。
+39	Normal (Web)	主逻辑： 鉴权/存储 → 收发主题 → OnPublish 改写（银晖/什锦文化等）→ 订阅方消费。
+41	Heading 2	4. ant/proxy — MQTT 桥
+42	Normal (Web)	负责： 两 Broker 间按配置主题转发（如什锦文化场景）。
+主逻辑： 多客户端订阅 → 对端重发。
+44	Heading 2	5. mqSttAgent5 — 实时入库核心
+45	Normal (Web)	负责： 共享订阅实时主题，解析 STT/URICP，写 Influx（可双写）+ Redis 最新值。
+46	Normal (Web)	主逻辑： 收包 → CRC/格式校验 → 按 channel 排队批量写 → Influx/Redis；失败可记 data_lost。
+48	Heading 2	6. usrAgent — 有人串口电表
+49	Normal (Web)	负责： 经 USR 透明传输查电表寄存器，齐套后发 realTimeData。
+50	Normal (Web)	主逻辑： 定时发查询帧 → MQTT 收回复 → 按 DI 解析 → ep 到齐上报。
+52	Heading 2	7. zjhcAgent — 浙江弘倡三相表
+53	Normal (Web)	负责： TCP 收表计数据，解析后 MQTT 上报。
+54	Normal (Web)	主逻辑： 监听 :8826 → 心跳/上传解析 → 字段齐套 → realTimeData。
+56	Heading 2	8. nbAgent — NB 电表守护
+57	Normal (Web)	负责： TCP 接 NB 表心跳与召测；可选 XHYB HTTP 抄表（默认未启）。
+58	Normal (Web)	主逻辑： 心跳解码 → HTTP Checkin 平台拿指令 → 执行读写 → 结果回传/NSQ。
+60	Heading 2	9. v2-dirac — 设备层平台 API
+61	Normal (Web)	负责： 手工/接口抄表、月表汇聚、策略控制、告警、网关注册安装控制 MQTT。
+62	Normal (Web)	主逻辑：
+63	Normal	遥测不经此入库（靠 mqStt）
+64	Normal	API 写入/分摊 Influx + channel_value
+65	Normal	Cron 读 Redis/Influx 做汇总与策略
+66	Normal	MQTT 只管控制面
+68	Heading 2	10. pidAgent — PID 控制
+69	Normal (Web)	负责： 读过程量、算 PID、经 Modbus 给执行器。
+主逻辑： 定时环 + Modbus 寄存器暴露参数；非水电表主链。
+71	Heading 2	11. dataRecovery — 丢数补发
+72	Normal (Web)	负责： 把入库失败记录重发 MQTT，再走 mqStt 入库。
+主逻辑： 扫 data_lost → 原 topic/payload 发布 → 更新状态。
+74	Heading 2	12. fluxAgent — 小时能耗上报
+75	Normal (Web)	负责： 从 Influx {ch}_hour 算小时用量，HTTP 提交平台。
+76	Normal (Web)	主逻辑： list 通道 → 读小时点 → degree 或 ep×CT → 时间窗校验 → submit。
+78	Heading 2	13–14. clearFluxAgent — 清洗与异常
+79	Normal (Web)	负责： 空洞线性补点；
+80	Normal (Web)	主逻辑： SETUP1/2/3 扫空洞 → ep/degree 合法 → 删中补点；Web 扫描可落 anomaly_*。
+82	Heading 2	15–17. dataFaker / influxUtil / fluxcsv2lp
+83	Normal (Web)	假数据、Influx 辅助 API、CSV 转 LP——不参与生产取数闭环。
+85	Heading 2	18. mqSttAgent（遗留）
+86	Normal (Web)	旧广播订阅入库，易重复，已被 5 替代。
+91	Heading 2	3.1 messier（边缘判断最密）
+92	Normal (Web)	进： 周期轮询 → Lua 组帧 → RS485/TCP/IEC104 → 收包 → Lua/AnalysisRx。
+93	Normal (Web)	判断（失败则值不入库属性，并报警）：
+94	Normal (Web)	出： 定时/条件上报 →
+HX01,stt[:projectId]:channel:k,v;...:timestamp:md5[2:10] → MQTT。
+（CRC 多在 Lua/Modbus；业务侧靠物模型。）
+95	Normal (Web)	另： ModbusTCP 给 PLC 的是已缓存合法值；写控制寄存器触发控制指令。
+97	Heading 2	3.2 usrAgent / zjhcAgent
+98	Normal (Web)	进： 查询帧 / TCP 自定义上传。
+99	Normal (Web)	判断：
+100	Normal	剥 0xFE，长度不足丢弃
+101	Normal	按 DI 解析 BCD×倍率
+102	Normal	缓存各量（U/I/P/PF/ep…）
+103	Normal	必须收到 ep（final）且字段数齐全（含 value≈ep）才上报，否则继续等
+104	Normal	TX 有 CRC；RX 一般不复核
+105	Normal (Web)	出： bq00,stt:channel:...:tsp:md5 → MQTT realTimeData。
+107	Heading 2	3.3 nbAgent
+108	Heading 3	nbe0923（启用）
+109	Normal	等心跳（超时约 305s）
+110	Normal	帧长：23 单相 / 52 三相；全 F 地址丢弃
+111	Normal	ACK → HTTP Checkin → 按 commands 召测
+112	Normal	结果再 Checkin；部分打 STT 进 NSQ
+113	Normal	帧有校验和字段，接收侧基本不重算
+114	Heading 3	restXHYB（代码在、main 注释）
+115	Normal (Web)	登录外网平台 → ReadMeter/控阀/冻结 → 结果回平台。无表端 CRC。
+117	Heading 2	3.4 ant Hook
+118	Normal (Web)	以银晖为例：
+119	Normal	JSON + Oper=version:channel:operate
+120	Normal	仅 read 进解析
+121	Normal	帧长约束（如 AC360 须 59/119 字节级 hex）
+122	Normal	属性攒齐才改写为 bq00,stt + 主题 realTimeData
+123	Normal (Web)	不齐 / 长度不对 → 不改写或不完整上报。
+125	Heading 2	3.5 mqSttAgent5（入库总闸）
+126	Normal (Web)	这是全链路最关键的“能不能进库”判断：
+127	Normal (Web)	出： Influx → Redis data:real:{channel}（可带项目前缀）→ 失败可写 MySQL。
+128	Normal (Web)	空字段值通常只告警，不整包丢。
+130	Heading 2	3.6 v2-dirac
+131	Heading 3	控制 MQTT（非遥测）
+132	Normal (Web)	register / install / control / heart → 写库；不解析 realTimeData。
+133	Heading 3	抄表 API /api/v1/read
+134	Normal	单调性： 有值时要求 next ≥ current ≥ pre（value、ep）
+135	Normal	不分摊：插单点 + 异步月表
+136	Normal	分摊：(Δ)/分钟 铺满区间再写，并 AsyncCreateChannelValue
+137	Normal	删除：按前后抄表窗删 raw/minute/hour 等
+138	Heading 3	Cron
+140	Heading 2	3.7 fluxAgent
+141	Normal	list 通道 + hours_without_data
+142	Normal	缺点多：CQ first(ep) INTO {ch}_hour fill(linear)
+143	Normal	读相邻小时点：优先 degree，否则 ep×CT
+144	Normal	Value = End − Start
+145	Normal	时间必须落在期望整点窗，否则视为实时缺失拒报
+146	Normal	submit，期望成功码（如 head=201）
+147	Normal (Web)	不读表，只读已 CQ 的小时数据。
+149	Heading 2	3.8 clearFluxAgent / Auto
+150	Heading 3	清洗
+151	Normal	相邻 Δt > 1h → 候选空洞
+152	Normal	Auto：> maxGapHours（默认 48）不补
+153	Normal	ep/degree： 两端非 0 且 start≤end（两字段都有则都要过）
+154	Normal	开区间删除 → 每小时+1s 线性插值
+155	Normal	Auto：预检 → 备份 → 删 → 插；失败回滚；dryRun 不写
+156	Normal (Web)	SETUP1 当天 / SETUP2 跨零点前 / SETUP3 跨 23 点后。
+157	Heading 3	Auto 检测（默认可不写采集库）
+158	Normal (Web)	未扫完 / Influx 拉取失败 → 不落 anomaly 表。
+160	Heading 2	3.9 dataRecovery
+161	Normal (Web)	无业务计算：原样重发失败包，再经 mqStt 闸门。
+163	Heading 2	3.10 pidAgent / 工具类
+164	Normal	pidAgent： 过程量→PID→输出；Modbus 暴露参数。
+165	Normal	dataFaker / influxUtil / fluxcsv2lp： 模拟、运维辅助、格式转换，无生产判断闭环。
+===TABLE 0 rows=12 cols=4===
+R0	#	服务	路径	典型入口
+R1	1	messier	messier/	HTTP :9900 + 串口/Modbus
+R2	2	messier-server	messier/server/	HTTP :9901
+R3	3	ant	ant/	MQTT :1883 / WS :1882
+R4	4	ant/proxy	ant/proxy/	无业务监听（MQTT 桥）
+R5	5	mqSttAgent5	iot-guards/mqSttAgent5/	MQTT 订阅（无 HTTP 听口）
+R6	6	usrAgent	iot-guards/usrAgent/	MQTT 客户端
+R7	7	zjhcAgent	iot-guards/zjhcAgent/	TCP :8826
+R8	8	nbAgent	iot-guards/nbAgent/	TCP :8511、:8320
+R9	9	v2-dirac	v2-dirac/	HTTP :9200
+R10	10	pidAgent	iot-guards/pidAgent/	ModbusTCP :8502
+R11	11	dataRecovery	iot-guards/dataRecovery/	无听口（扫 MySQL）
+===TABLE 1 rows=8 cols=4===
+R0	#	服务	路径	说明
+R1	12	fluxAgent	iot-guards/fluxAgent/	小时能耗上报
+R2	13	clearFluxAgent	iot-guards/clearFluxAgent/	手动清洗
+R3	14	clearFluxAgentAuto	iot-guards/clearFluxAgentAuto/	自动清洗 + Web :8099
+R4	15	dataFaker	iot-guards/dataFaker/	假数据 :9980
+R5	16	influxUtil/backend	iot-guards/influxUtil/backend/	Influx 小工具 API
+R6	17	fluxcsv2lp	iot-guards/fluxcsv2lp/	CSV→Line Protocol CLI
+R7	18–19	comqtt single/cluster	ant/comqtt/.../cmd/	上游 Broker 入口（一般用 ant）
+===TABLE 2 rows=9 cols=2===
+R0	规则	含义
+R1	空包 / 解析失败	本轮无效
+R2	Min/Max	超物模型范围 → 丢弃
+R3	Step	相对上次跳变过大 → 丢弃
+R4	Trend / Rate	趋势/变化率异常 → 丢弃
+R5	字符串长度	超限 → 丢弃
+R6	1h 通量	超阈值 → 丢弃
+R7	CT	有变比先乘再比
+R8	离线	约 3×采集周期 无更新 → 发 offline
+===TABLE 3 rows=7 cols=3===
+R0	步骤	规则	失败
+R1	1	段数 5 或 6：version[:prj]:channel:data:tsp:crc	丢弃
+R2	2	MD5：去掉末 8 hex，对前缀取 MD5 的 [2:10] 比对	整包丢弃
+R3	3	version ∈ HX01,stt / bq00,stt	丢弃
+R4	4	channel 非空；data 含 , 且够长	丢弃
+R5	5	k,v; 解析；st/sc/sf/fa_co 整型，其余浮点	部分字段默认
+R6	6	offline 含 offline / online / 实时	分支处理；online 常不写时序
+===TABLE 4 rows=4 cols=2===
+R0	任务	判断
+R1	Redis→月表	点过旧（约>5min）跳过；sc==1 离线跳过；value==0 跳过
+R2	策略	Redis 须在延迟内，否则试 Influx 末点，再无则条件失败
+R3	告警	Kapacitor：channel 字段 vs 阈值
+===TABLE 5 rows=6 cols=2===
+R0	类型	判断
+R1	gap	同清洗空洞
+R2	rate	有效段（≥60s且≤1h）增速 > 中位×k
+R3	spike	中点偏离邻域线性预期
+R4	sigma3	value 出 μ±kσ
+R5	iqr	value 出 Q1±1.5IQR

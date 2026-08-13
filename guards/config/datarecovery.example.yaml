@@ -1,0 +1,33 @@
+server:
+  address:     "8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+
+logger:
+  level: "DEBU" # 日志等级 DEBU、INFO、NOTI、WARN、ERRO、CRIT
+  stdout: true # 是否输出
+  path: "/tmp/log/rwhsl" # 日志文件路径
+  file: "{Y-m-d}.log" # 日志文件名称
+  rotateSize: "1MB" # 单个日志文件大小
+  rotateBackupLimit: 10 # 保留日志文件数量
+  rotateCheckInterval: "1h" # 检测日志数量时间
+
+# mqtt 配置
+mqtt:
+  broker: "tcp://10.253.253.247:1883"
+  clientId: "data-recovery"
+  userName: ""
+  password: ""
+
+# mysql
+database:
+  default:
+    link: "mysql:root:ZhongHTK0701@tcp(10.253.253.247:3306)/dirac_dev?loc=Local"
+    debug: true
+    charset: "utf8mb4" #数据库编码
+
+# deal 是否处理数据
+# delete 是否删除处理完的数据
+data:
+  deal: true
+  delete: true

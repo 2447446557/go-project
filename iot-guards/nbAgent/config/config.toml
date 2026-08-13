@@ -1,0 +1,34 @@
+
+# TCP server方式
+[servers]
+nbe = ["0.0.0.0:8511","0.0.0.0:8320"]
+nbw = ["0.0.0.0:8712"]
+cam4G100 = ["0.0.0.0:8801"]
+
+# restFul接口方式
+[rests]
+# 接口配置
+# [用户名，密码，接口URL，请求间隔（秒），类别标识，对应parts_id数组]
+xhyb = ["xhys","d53eba51c931b694","http://114.115.142.135:8213/","18000","restXHYB","1806,1807"]
+
+
+
+# http post URL 配置
+[urls]
+# nb电表
+nbe = ["http://192.168.31.14:9500/api/v1/nbDMCTrans","http://192.168.31.14:9500/api/v1/nbDMCTrans"]
+
+# 远程摄像
+cam4G100 = ["http://192.168.31.14:9500/api/v1/nbDMCTrans","http://192.168.31.14:9500/api/v1/nbDMCTrans"]
+
+
+[save]
+base64Image = "http://192.168.31.14:9500/api/v1/saveFileAndInfo"
+
+[nsq]
+addr = "https://127.0.0.1"
+saveProd = "false"
+topic ="ProdTopic"
+saveProject = "true"
+saveTest = "true"
+testTopic = "TestData"

@@ -1,0 +1,11 @@
+
+socket:
+  name: zjhc
+  port: :8826
+  cron: "0 */1 * * * *"
+
+mqtt:
+  enable: true
+  broker: "tcp://10.253.253.248:18831"
+  clientID: "rwhsl-zjhc-agent"
+  flag: "hsl,ctl"

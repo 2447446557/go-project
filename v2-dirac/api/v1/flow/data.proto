@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+
+message CreateRealTimeDataReq {
+  // 数据库名称
+  string databaseName = 5;
+  // channel
+  string channel = 1;
+  // 实时数据
+  bytes data = 2[(gogoproto.customtype) = 'map[string]interface{}'];
+  // 时间
+  uint32 date = 3;
+  // 项目ID
+  string projectId = 4;
+}
+
+message CreateRealTimeDataRes {
+
+}
+
+message ManualReadDataReq {
+  // 数据库名称
+  string databaseName = 6;
+  // channel
+  string channel = 1;
+  // sql
+  string sql = 2;
+  // 实时数据
+  bytes data = 3[(gogoproto.customtype) = 'map[string]interface{}'];
+  // 时间
+  string date = 4;
+  // 项目ID
+  string projectId = 5;
+  // tag
+  bytes tag = 7[(gogoproto.customtype) = 'map[string]interface{}'];
+}
+
+message ManualReadDataRes {
+
+}
+
+service RealTimeDataAPI {
+  // @summary 新增实时数据
+  rpc CreateRealTimeData(CreateRealTimeDataReq) returns (CreateRealTimeDataRes) {
+    option (google.api.http) = {
+      post : '/api/v1/flow/data/new',
+      body : '*'
+    };
+  }
+
+  // @summary 新增手工抄表实时数据
+  rpc ManualReadData(ManualReadDataReq) returns (ManualReadDataRes) {
+    option (google.api.http) = {
+      post : '/api/v1/flow/data/manual-read',
+      body : '*'
+    };
+  }
+}

@@ -1,0 +1,17 @@
+log="DEBUG"
+
+#
+projects=[59]
+
+[url]
+list="http://10.254.253.249:9500/api/v1/getChannelInfoByProjectId?ignoreStatus=0"
+#list="http://192.168.31.14:9500/api/v1/getChannelInfoByProjectId"
+interval=900
+
+# influx配置
+[flux]
+host = "http://10.253.253.247:8086"
+user = ""
+password = ""
+dbname = "rwhsl_backup"
+interval=50

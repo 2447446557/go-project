@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "google/api/annotations.proto";
+
+message CreateBrokerReq {
+  // 名字
+  string name = 4;
+  // clientID
+  string  clientID = 5;
+  // IP 或者域名地址
+  string ip = 1;
+  // 端口号
+  uint32 port = 2;
+  // 安装位置
+  string location = 3;
+
+}
+
+message CreateBrokerRes {
+  string file = 2;
+}
+
+message GetBrokerListReq {}
+
+message Gateway {
+  // 网关名称
+  string name = 1;
+  // 厂家标识
+  string flag = 2;
+}
+
+message GetBrokerList {
+  // ID
+  string id = 5;
+  // IP 或者域名地址
+  string ip = 1;
+  // 端口号
+  uint32 port = 2;
+  // 安装位置
+  string location = 3;
+  // 名字
+  string name = 4;
+  // clientID
+  string  clientID = 7;
+  // 生产厂家
+  repeated Gateway gateway = 6;
+}
+
+message GetBrokerListRes {
+  repeated GetBrokerList list = 1;
+}
+
+message BindGatewayReq {
+  // BrokerID
+  string brokerId = 1;
+  // 网关标识
+  string gateway = 2;
+}
+
+message BindGatewayRes{}
+
+// @summary MqttBrokerAPI
+service MqttBrokerAPI {
+  // @summary 新增Broker
+  rpc CreateBroker(CreateBrokerReq) returns (CreateBrokerRes) {
+    option (google.api.http) = {
+      post : '/api/v1/broker',
+    };
+  }
+
+  // @summary 获取Broker列表
+  rpc GetBrokerList(GetBrokerListReq) returns (GetBrokerListRes) {
+    option (google.api.http) = {
+      get : '/api/v1/broker/list',
+    };
+  }
+
+  // @summary 绑定网关
+  rpc BindGateway(BindGatewayReq) returns (BindGatewayRes) {
+    option (google.api.http) = {
+      put : '/api/v1/broker/gateway',
+    };
+  }
+
+}

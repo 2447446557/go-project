@@ -1,0 +1,32 @@
+server:
+  address:     "8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+
+logger:
+  level: "DEBU" # 日志等级 DEBU、INFO、NOTI、WARN、ERRO、CRIT
+  stdout: true # 是否输出
+  path: "/tmp/log/rwhsl" # 日志文件路径
+  file: "{Y-m-d}.log" # 日志文件名称
+  rotateSize: "1MB" # 单个日志文件大小
+  rotateBackupLimit: 10 # 保留日志文件数量
+  rotateCheckInterval: "1h" # 检测日志数量时间
+
+# mqttClient 配置
+mqttClient:
+  client1:
+    url: "mqtt://10.253.253.247:1883"
+    clientId: "proxy_client1"
+    user: ""
+    password: ""
+    topic: [
+      "theme/device/realTimeData/+/res",
+    ]
+  client2:
+    url: "mqtt://10.253.253.248:1883"
+    clientId: "proxy-client2"
+    user: ""
+    password: ""
+    topic: [
+      "123"
+    ]

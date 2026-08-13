@@ -1,0 +1,11 @@
+
+# CLI tool, only in development environment.
+# https://goframe.org/pages/viewpage.action?pageId=3673173
+gfcli:
+  gen:
+    dao:
+#      - link: "mysql:root:ZhongHTK0701@tcp(10.253.253.247:3306)/v2_gk_dev"
+      - link: "mysql:root:ZhongHTK0701@tcp(10.253.253.247:3306)/dirac_dev"
+#        tables: "t_device_operate_record"
+        tables: "dirac_control_strategy,dirac_control_strategy_device,dirac_control_strategy_time"
+        removePrefix: "dirac_"

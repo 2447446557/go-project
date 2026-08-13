@@ -1,0 +1,20 @@
+
+
+logLevel="DEBUG"
+
+#
+projects=[59,100,1001]
+
+[url]
+list="http://10.254.253.249:9500/api/v1/getChannelInfoByProjectId?ignoreStatus=0"
+#list="http://192.168.31.14:9500/api/v1/getChannelInfoByProjectId"
+submmit="http://10.254.253.249:9500/api/v1/submitEnergyInfoByChannelId"
+#submmit="http://127.0.0.1:9500/api/v1/submitEnergyInfoByChannelId"
+interval=900
+
+# influx配置
+[flux]
+host = "http://10.254.253.236:8086"
+user = ""
+password = ""
+dbname = "testdb21"

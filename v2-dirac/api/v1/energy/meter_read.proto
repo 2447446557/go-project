@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+message CreateMeterReadReq {
+   // channel
+   string channelId = 1;
+   // 上次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp preTime = 2[(gogoproto.stdtime) = true];
+   // 上次抄表值
+   float preValue = 3;
+   // 下次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp nextTime = 4[(gogoproto.stdtime) = true];
+   // 下次抄表值
+   float nextValue = 5;
+   // 本次抄表时间
+   google.protobuf.Timestamp time = 6[(gogoproto.stdtime) = true];
+   // 本次抄表值
+   float value = 7;
+   // 项目id
+   string projectId = 8;
+   // 上次抄表值
+   float preEp = 9;
+   // 本次抄表读数
+   float ep = 10;
+   // 下次抄表值
+   float nextEp = 11;
+   // 抄表人id
+   string OperatorId = 12;
+   // 是否不分摊
+   uint32 isNotShare = 13;
+}
+
+message CreateMeterReadRes {
+
+}
+
+message DeleteMeterReadReq {
+   // channel
+   string channelId = 1;
+   // 上次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp preTime = 2[(gogoproto.stdtime) = true];
+   // 上次抄表值
+//   float preValue = 3;
+   // 下次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp nextTime = 4[(gogoproto.stdtime) = true];
+   // 下次抄表值
+//   float nextValue = 5;
+   // 本次抄表时间
+   google.protobuf.Timestamp time = 6[(gogoproto.stdtime) = true];
+   // 项目id
+   string projectId = 8;
+   // 抄表人id
+   string OperatorId = 9;
+}
+
+
+message UpdateMeterReadReq {
+   // channel
+   string channelId = 1;
+   // 上次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp preTime = 2[(gogoproto.stdtime) = true];
+   // 上次抄表值
+   float preValue = 3;
+   // 下次抄表时间 Y-m-d h:i:s格式
+   google.protobuf.Timestamp nextTime = 4[(gogoproto.stdtime) = true];
+   // 下次抄表值
+   float nextValue = 5;
+   // 本次抄表时间
+   google.protobuf.Timestamp time = 6[(gogoproto.stdtime) = true];
+   // 本次抄表值
+   float value = 7;
+   // 项目id
+   string projectId = 8;
+   // 抄表人id
+   string OperatorId = 9;
+}
+
+
+
+service MeterRead {
+   // @summary 新增抄表记录
+   rpc CreateMeterRead(CreateMeterReadReq) returns (CreateMeterReadRes) {
+      option (google.api.http) = {
+         post : '/api/v1/read',
+         body : '*'
+      };
+   }
+   // @summary 删除抄表记录
+   rpc DeleteMeterRead(DeleteMeterReadReq) returns (CreateMeterReadRes) {
+      option (google.api.http) = {
+         delete : '/api/v1/read',
+      };
+   }
+   // @summary 更新抄表记录
+   rpc UpdateMeterRead(CreateMeterReadReq) returns (CreateMeterReadRes) {
+      option (google.api.http) = {
+         put : '/api/v1/read',
+         body : '*',
+      };
+   }
+}

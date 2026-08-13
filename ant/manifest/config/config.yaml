@@ -1,0 +1,8 @@
+logger:
+  level : "INFO" # 日志等级 DEBU、INFO、NOTI、WARN、ERRO、CRIT
+  stdout: true # 是否输出
+  path: "/tmp/log/ant" # 日志文件路径
+  file: "{Y-m-d}.log" # 日志文件名称
+  rotateSize: "1MB" # 单个日志文件大小
+  rotateBackupLimit: 10 # 保留日志文件数量
+  rotateCheckInterval: "1h" # 检测日志数量时间

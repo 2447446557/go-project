@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>表格</title>
+</head>
+<body>
+<table border="1">
+  <thead>
+  <tr>
+    <th>序号</th>
+    <th>代号</th>
+    <th>名称</th>
+    <th>字段数量</th>
+    <th>描述说明</th>
+    <th>详情</th>
+  </tr>
+  </thead>
+  <tbody>
+  {{range $user := .}}
+  <tr>
+    <td>{{$user.ID}}</td>
+    <td>{{$user.Code}}</td>
+    <td>{{$user.Name}}</td>
+    <td>{{$user.FieldNumber}}</td>
+    <td>{{$user.Description}}</td>
+    <td>{{$user.Detail}}</td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</body>
+</html>

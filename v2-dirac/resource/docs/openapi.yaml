@@ -1,0 +1,1266 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /api/v1/alarm/rule:
+        post:
+            tags:
+                - AlarmRuleAPI
+            summary: '设置告警规则'
+            operationId: AlarmRuleAPI_AlarmRuleSet
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RuleSetReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuleSetRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - AlarmRuleAPI
+            summary: '删除告警规则'
+            operationId: AlarmRuleAPI_AlarmRuleDelete
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RuleDeleteReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RuleDeleteRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/control/batch:
+        post:
+            tags:
+                - DeviceAPI
+            summary: '批量设备控制'
+            operationId: DeviceAPI_DeviceControlBatch
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BatchDeviceControlOneReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeviceControlOneRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/control/history:
+        get:
+            tags:
+                - DeviceAPI
+            summary: '获取设备控制历史'
+            operationId: DeviceAPI_GetDeviceControlHistory
+            parameters:
+                - name: messageId
+                  in: query
+                  description: 消息ID
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetDeviceControlHistoryRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/control/one:
+        post:
+            tags:
+                - DeviceAPI
+            summary: '单个设备控制'
+            operationId: DeviceAPI_DeviceControlOne
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DeviceControlOneReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeviceControlOneRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/frequency:
+        post:
+            tags:
+                - DeviceAPI
+            summary: '修改fAgent采集的频率'
+            operationId: DeviceAPI_UpdateFrequency
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateFrequencyReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UpdateFrequencyRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/install:
+        put:
+            tags:
+                - DeviceAPI
+            summary: '安装设备'
+            operationId: DeviceAPI_InstallDevice
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/InstallDeviceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/InstallDeviceRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/register:
+        post:
+            tags:
+                - DeviceAPI
+            summary: '设备注册'
+            operationId: DeviceAPI_RegisterDevice
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RegisterDeviceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegisterDeviceRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/register/history:
+        get:
+            tags:
+                - DeviceAPI
+            summary: '获取注册历史'
+            operationId: DeviceAPI_GetRegisterHistory
+            parameters:
+                - name: messageId
+                  in: query
+                  description: 消息ID
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetRegisterHistoryRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/register/template:
+        get:
+            tags:
+                - DeviceAPI
+            summary: '获取设备注册模板'
+            operationId: DeviceAPI_GetRegisterTemplate
+            parameters:
+                - name: manufacturer
+                  in: query
+                  description: 厂家标识
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetRegisterTemplateRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/device/uninstall:
+        delete:
+            tags:
+                - DeviceAPI
+            summary: '删除设备'
+            operationId: DeviceAPI_DeleteDevice
+            parameters:
+                - name: channelId
+                  in: query
+                  description: channelId
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeleteDeviceRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/manufacturer:
+        post:
+            tags:
+                - BaseAPI
+            summary: '新增云网关'
+            operationId: BaseAPI_CreateManufacturer
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateManufacturerReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateManufacturerRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/manufacturer/list:
+        get:
+            tags:
+                - BaseAPI
+            summary: '获取云网关列表'
+            operationId: BaseAPI_GetManufacturer
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetManufacturerRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/base/sun:
+        get:
+            tags:
+                - SunAPI
+            summary: '获取当前项目日起日落'
+            operationId: SunAPI_GetSun
+            parameters:
+                - name: date.seconds
+                  in: query
+                  description: Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.
+                  schema:
+                    type: integer
+                    format: int64
+                - name: date.nanos
+                  in: query
+                  description: Non-negative fractions of a second at nanosecond resolution. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be from 0 to 999,999,999 inclusive.
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetSunRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/broker:
+        post:
+            tags:
+                - MqttBrokerAPI
+            summary: '新增Broker'
+            operationId: MqttBrokerAPI_CreateBroker
+            parameters:
+                - name: name
+                  in: query
+                  description: 名字
+                  schema:
+                    type: string
+                - name: clientID
+                  in: query
+                  description: clientID
+                  schema:
+                    type: string
+                - name: ip
+                  in: query
+                  description: IP 或者域名地址
+                  schema:
+                    type: string
+                - name: port
+                  in: query
+                  description: 端口号
+                  schema:
+                    type: integer
+                    format: uint32
+                - name: location
+                  in: query
+                  description: 安装位置
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateBrokerRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/broker/gateway:
+        put:
+            tags:
+                - MqttBrokerAPI
+            summary: '绑定网关'
+            operationId: MqttBrokerAPI_BindGateway
+            parameters:
+                - name: brokerId
+                  in: query
+                  description: BrokerID
+                  schema:
+                    type: string
+                - name: gateway
+                  in: query
+                  description: 网关标识
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BindGatewayRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/broker/list:
+        get:
+            tags:
+                - MqttBrokerAPI
+            summary: '获取Broker列表'
+            operationId: MqttBrokerAPI_GetBrokerList
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetBrokerListRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/flow/data/manual-read:
+        post:
+            tags:
+                - RealTimeDataAPI
+            summary: '新增手工抄表实时数据'
+            operationId: RealTimeDataAPI_ManualReadData
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ManualReadDataReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ManualReadDataRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/flow/data/new:
+        post:
+            tags:
+                - RealTimeDataAPI
+            summary: '新增实时数据'
+            operationId: RealTimeDataAPI_CreateRealTimeData
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateRealTimeDataReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateRealTimeDataRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/read:
+        put:
+            tags:
+                - MeterRead
+            summary: '更新抄表记录'
+            operationId: MeterRead_UpdateMeterRead
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateMeterReadReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateMeterReadRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        post:
+            tags:
+                - MeterRead
+            summary: '新增抄表记录'
+            operationId: MeterRead_CreateMeterRead
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateMeterReadReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateMeterReadRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - MeterRead
+            summary: '删除抄表记录'
+            operationId: MeterRead_DeleteMeterRead
+            parameters:
+                - name: channelId
+                  in: query
+                  description: channel
+                  schema:
+                    type: string
+                - name: preTime.seconds
+                  in: query
+                  description: Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.
+                  schema:
+                    type: integer
+                    format: int64
+                - name: preTime.nanos
+                  in: query
+                  description: Non-negative fractions of a second at nanosecond resolution. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be from 0 to 999,999,999 inclusive.
+                  schema:
+                    type: integer
+                    format: int32
+                - name: nextTime.seconds
+                  in: query
+                  description: Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.
+                  schema:
+                    type: integer
+                    format: int64
+                - name: nextTime.nanos
+                  in: query
+                  description: Non-negative fractions of a second at nanosecond resolution. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be from 0 to 999,999,999 inclusive.
+                  schema:
+                    type: integer
+                    format: int32
+                - name: time.seconds
+                  in: query
+                  description: Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.
+                  schema:
+                    type: integer
+                    format: int64
+                - name: time.nanos
+                  in: query
+                  description: Non-negative fractions of a second at nanosecond resolution. Negative second values with fractions must still have non-negative nanos values that count forward in time. Must be from 0 to 999,999,999 inclusive.
+                  schema:
+                    type: integer
+                    format: int32
+                - name: projectId
+                  in: query
+                  description: 项目id
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateMeterReadRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/strategy:
+        post:
+            tags:
+                - StrategyAPI
+            summary: '新增、修改运行策略'
+            operationId: StrategyAPI_StrategySet
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/StrategySetReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StrategySetRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+        delete:
+            tags:
+                - StrategyAPI
+            summary: '删除运行策略'
+            operationId: StrategyAPI_StrategyDelete
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/StrategyDeleteReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StrategyDeleteRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/strategy/device:
+        post:
+            tags:
+                - StrategyAPI
+            summary: '关联设备'
+            operationId: StrategyAPI_StrategyDevice
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/StrategyDeviceReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StrategyDeviceRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+    /api/v1/strategy/status:
+        post:
+            tags:
+                - StrategyAPI
+            summary: '开启/关闭运行策略'
+            operationId: StrategyAPI_StrategyStatus
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/StrategyStatusReq'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/StrategyStatusRes'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
+components:
+    schemas:
+        BatchDeviceControlOneReq:
+            type: object
+            properties:
+                list:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/DeviceControlOneReq'
+        BindGatewayRes:
+            type: object
+            properties: {}
+        Command:
+            type: object
+            properties:
+                cmd:
+                    type: string
+                    description: 设备参数
+                value:
+                    type: string
+                    description: 设备值
+        ConditionList:
+            type: object
+            properties:
+                condition:
+                    type: string
+                    description: 条件（>, <, =, <=, >=）
+                conditionVal:
+                    type: number
+                    description: 值
+                    format: float
+        CreateBrokerRes:
+            type: object
+            properties:
+                file:
+                    type: string
+        CreateManufacturerReq:
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: 名称
+                flag:
+                    type: string
+                    description: 标识
+        CreateManufacturerRes:
+            type: object
+            properties: {}
+        CreateMeterReadReq:
+            type: object
+            properties:
+                channelId:
+                    type: string
+                    description: channel
+                preTime:
+                    type: string
+                    description: 上次抄表时间 Y-m-d h:i:s格式
+                    format: date-time
+                preValue:
+                    type: number
+                    description: 上次抄表值
+                    format: float
+                nextTime:
+                    type: string
+                    description: 下次抄表时间 Y-m-d h:i:s格式
+                    format: date-time
+                nextValue:
+                    type: number
+                    description: 下次抄表值
+                    format: float
+                time:
+                    type: string
+                    description: 本次抄表时间
+                    format: date-time
+                value:
+                    type: number
+                    description: 本次抄表值
+                    format: float
+                projectId:
+                    type: string
+                    description: 项目id
+                preEp:
+                    type: number
+                    description: 上次抄表值
+                    format: float
+                ep:
+                    type: number
+                    description: 本次抄表读数
+                    format: float
+                nextEp:
+                    type: number
+                    description: 下次抄表值
+                    format: float
+        CreateMeterReadRes:
+            type: object
+            properties: {}
+        CreateRealTimeDataReq:
+            type: object
+            properties:
+                databaseName:
+                    type: string
+                    description: 数据库名称
+                channel:
+                    type: string
+                    description: channel
+                data:
+                    type: string
+                    description: 实时数据
+                    format: bytes
+                date:
+                    type: integer
+                    description: 时间
+                    format: uint32
+                projectId:
+                    type: string
+                    description: 项目ID
+        CreateRealTimeDataRes:
+            type: object
+            properties: {}
+        DayTimeList:
+            type: object
+            properties:
+                dayStartTime:
+                    type: string
+                    description: 开启时间
+                dayEndTime:
+                    type: string
+                    description: 关闭时间
+                startType:
+                    type: string
+                    description: 开启类型
+                endType:
+                    type: string
+                    description: 关闭类型
+        DeleteDeviceRes:
+            type: object
+            properties:
+                messageId:
+                    type: string
+                    description: 消息ID
+        DeviceControlOneReq:
+            type: object
+            properties:
+                channelId:
+                    type: string
+                    description: 通道ID
+                gateway:
+                    type: string
+                    description: 网关标识
+                command:
+                    $ref: '#/components/schemas/Command'
+                recordId:
+                    type: string
+        DeviceControlOneRes:
+            type: object
+            properties:
+                messageId:
+                    type: string
+                    description: 消息ID
+        Gateway:
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: 网关名称
+                flag:
+                    type: string
+                    description: 厂家标识
+        GetBrokerList:
+            type: object
+            properties:
+                id:
+                    type: string
+                    description: ID
+                ip:
+                    type: string
+                    description: IP 或者域名地址
+                port:
+                    type: integer
+                    description: 端口号
+                    format: uint32
+                location:
+                    type: string
+                    description: 安装位置
+                name:
+                    type: string
+                    description: 名字
+                clientID:
+                    type: string
+                    description: clientID
+                gateway:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Gateway'
+                    description: 生产厂家
+        GetBrokerListRes:
+            type: object
+            properties:
+                list:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GetBrokerList'
+        GetDeviceControlHistory:
+            type: object
+            properties:
+                channelId:
+                    type: string
+                    description: 通道ID
+                command:
+                    type: string
+                    description: 控制命令
+                value:
+                    type: string
+                    description: 控制值
+                status:
+                    type: integer
+                    description: 状态 0 未响应 1 成功 2 失败
+                    format: int32
+                result:
+                    type: string
+                    description: 备注
+        GetDeviceControlHistoryRes:
+            type: object
+            properties:
+                list:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GetDeviceControlHistory'
+        GetManufacturerInfo:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    description: 生产厂家ID
+                    format: uint32
+                name:
+                    type: string
+                    description: 厂家名称
+                flag:
+                    type: string
+                    description: 厂家标识
+        GetManufacturerRes:
+            type: object
+            properties:
+                list:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GetManufacturerInfo'
+        GetRegisterHistory:
+            type: object
+            properties:
+                gateway:
+                    type: string
+                    description: 网关标识
+                status:
+                    type: integer
+                    description: 注册状态 1 注册成功 2 安装成功 3 注册失败 4 安装失败
+                    format: uint32
+                remark:
+                    type: string
+                    description: 备注
+                param:
+                    type: string
+                    description: 参数
+        GetRegisterHistoryRes:
+            type: object
+            properties:
+                list:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GetRegisterHistory'
+        GetRegisterTemplateRes:
+            type: object
+            properties:
+                file:
+                    type: string
+        GetSunRes:
+            type: object
+            properties:
+                sunRaise:
+                    type: string
+                sunDown:
+                    type: string
+        GoogleProtobufAny:
+            type: object
+            properties:
+                '@type':
+                    type: string
+                    description: The type of the serialized message.
+            additionalProperties: true
+            description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message.
+        InstallDeviceReq:
+            type: object
+            properties:
+                prjId:
+                    type: string
+                    description: 项目ID
+                gateway:
+                    type: string
+                    description: 网关标识
+                imei:
+                    type: string
+                    description: imei 地址
+                port:
+                    type: string
+                    description: 端口号
+                channelId:
+                    type: string
+                    description: channelId
+        InstallDeviceRes:
+            type: object
+            properties:
+                messageId:
+                    type: string
+                    description: 消息ID
+        ManualReadDataReq:
+            type: object
+            properties:
+                databaseName:
+                    type: string
+                    description: 数据库名称
+                channel:
+                    type: string
+                    description: channel
+                sql:
+                    type: string
+                    description: sql
+                data:
+                    type: string
+                    description: 实时数据
+                    format: bytes
+                date:
+                    type: string
+                    description: 时间
+                projectId:
+                    type: string
+                    description: 项目ID
+                tag:
+                    type: string
+                    description: tag
+                    format: bytes
+        ManualReadDataRes:
+            type: object
+            properties: {}
+        Preconditions:
+            type: object
+            properties:
+                channelId:
+                    type: string
+                    description: channelId
+                param:
+                    type: string
+                    description: 参数
+                paramValLeft:
+                    type: string
+                    description: 参数设置Left
+                paramValRight:
+                    type: string
+                    description: 参数设置Right
+                operator:
+                    type: string
+                    description: 运算符
+        RegisterDeviceReq:
+            type: object
+            properties:
+                gateway:
+                    type: string
+                    description: 网关标识
+                file:
+                    type: string
+                    description: CSV文件
+                    format: bytes
+        RegisterDeviceRes:
+            type: object
+            properties:
+                messageId:
+                    type: string
+                    description: 消息ID
+        RuleDeleteReq:
+            type: object
+            properties:
+                ruleId:
+                    type: string
+                    description: ruleId
+                channelIds:
+                    type: array
+                    items:
+                        type: string
+                    description: channel
+        RuleDeleteRes:
+            type: object
+            properties: {}
+        RuleSetReq:
+            type: object
+            properties:
+                channelIds:
+                    type: array
+                    items:
+                        type: string
+                    description: channel
+                paramCode:
+                    type: string
+                    description: 字段code
+                conditionList:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ConditionList'
+                    description: 告警条件
+                ruleId:
+                    type: string
+                    description: 规则id
+                startTime:
+                    type: integer
+                    description: 开始时间
+                    format: int64
+                endTime:
+                    type: integer
+                    description: 结束时间
+                    format: int64
+        RuleSetRes:
+            type: object
+            properties: {}
+        Status:
+            type: object
+            properties:
+                code:
+                    type: integer
+                    description: The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].
+                    format: int32
+                message:
+                    type: string
+                    description: A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.
+                details:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/GoogleProtobufAny'
+                    description: A list of messages that carry the error details.  There is a common set of message types for APIs to use.
+            description: 'The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).'
+        StrategyCondition:
+            type: object
+            properties:
+                executeFrequency:
+                    type: integer
+                    description: 执行时间
+                    format: uint32
+                preconditions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Preconditions'
+                    description: 前置条件
+        StrategyDeleteReq:
+            type: object
+            properties:
+                strategyId:
+                    type: string
+                    description: strategyId
+        StrategyDeleteRes:
+            type: object
+            properties: {}
+        StrategyDeviceReq:
+            type: object
+            properties:
+                strategyId:
+                    type: string
+                    description: strategy
+                deviceList:
+                    type: string
+                    description: device
+        StrategyDeviceRes:
+            type: object
+            properties: {}
+        StrategySetReq:
+            type: object
+            properties:
+                strategyId:
+                    type: string
+                    description: 策略id
+                name:
+                    type: string
+                    description: 策略名称
+                executionTime:
+                    type: string
+                    description: 启用日期
+                planStart:
+                    type: string
+                    description: 开始时间
+                planEnd:
+                    type: string
+                    description: 结束时间
+                param:
+                    type: string
+                    description: 参数
+                repeatMode:
+                    type: integer
+                    description: 重复模式
+                    format: int32
+                planFrequency:
+                    type: string
+                    description: 计划频次
+                dayTimeList:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/DayTimeList'
+                conditions:
+                    $ref: '#/components/schemas/StrategyCondition'
+        StrategySetRes:
+            type: object
+            properties: {}
+        StrategyStatusReq:
+            type: object
+            properties:
+                strategyId:
+                    type: string
+                    description: strategy
+                status:
+                    type: integer
+                    description: status
+                    format: int32
+        StrategyStatusRes:
+            type: object
+            properties: {}
+        UpdateFrequencyReq:
+            type: object
+            properties:
+                channelId:
+                    type: string
+                    description: channelId
+                interval:
+                    type: integer
+                    description: 时间 单位分钟
+                    format: uint32
+        UpdateFrequencyRes:
+            type: object
+            properties:
+                messageId:
+                    type: string
+                    description: 消息ID
+tags:
+    - name: AlarmRuleAPI
+    - name: BaseAPI
+      summary: '基础配置API'
+    - name: DeviceAPI
+      summary: '设备API'
+    - name: MeterRead
+    - name: MqttBrokerAPI
+      summary: 'MqttBrokerAPI'
+    - name: RealTimeDataAPI
+    - name: StrategyAPI
+    - name: SunAPI
+      summary: '日出日落'

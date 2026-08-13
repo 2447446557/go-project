@@ -1,0 +1,123 @@
+server:
+  address:     ":9200"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+  sessionPath : "./tmp"
+
+logger:
+  level: "DEBUG" # 日志等级 DEBU、INFO、NOTI、WARN、ERRO、CRIT
+  stdout: true # 是否输出
+  path: "/tmp/log/rwhsl" # 日志文件路径
+  file: "{Y-m-d}.log" # 日志文件名称
+  rotateSize: "1MB" # 单个日志文件大小
+  rotateBackupLimit: 10 # 保留日志文件数量
+  rotateCheckInterval: "1h" # 检测日志数量时间
+
+# Database.
+database:
+  default:
+    link: "mysql:root:ZhongHTK0701@tcp(10.253.253.247:3306)/dirac_dev?loc=Local"
+    debug: true
+    charset: "utf8mb4" #数据库编码
+
+influxdb:
+  default:
+    link : "http://10.253.253.247:8086"
+    dbname: "dirac_test"
+  statistics:
+    dbname: "dirac_test"
+    channelDataDay: "channel_data_day2"
+    channelDataHour: "channel_data_hour2"
+    channelDataMinute: "channel_data_minute2"
+    hourSuffix: "_hour2"
+    minuteSuffix: "_minute2"
+
+  config:
+    initialCap: 15 # 最小连接数
+    maxCap: 20 # 最大连接数
+    maxIdle: 19 # 最大空闲连接数
+    interval: 1 # 超时秒数
+
+jwt:
+  realm: "bq-base"
+  key: "qwert"
+  timeout: 720000 # 秒
+  maxRefresh: 720000 # 秒
+  identityKey: "user"
+  tokenLookup: "header: Authorization, query: token, cookie: jwt"
+  tokenHeadName: "Bearer"
+  signingAlgorithm: "HS256"
+
+# Redis数据库配置
+redis:
+  default:
+    address: "127.0.0.1:6379"
+    db: 11
+  realData:
+    address: "127.0.0.1:6379"
+    db: 0
+
+# 环境
+env: "dev"
+
+# 消息
+message:
+  enable : true
+  ip : "10.253.253.248:8000"
+  user : "micn-dev"
+  secret : "f4a1409e-d934-49d1-b081-1285b4dfd6a0"
+  topic:
+    control: "bq:79b0a888191608b5c217347676029b362:dev:cross:device:dirac-control"
+    strategy: "bq:79b0a888191608b5c217347676029b362:dev:device:strategy"
+    alarm: "dev:alarm:threshold"
+    recalculate: "device:influx:data:change"
+
+cron:
+  express: "1 0,5,10,15,20,25,30,35,40,45,50,55 * * * *" # 每隔五分钟零1秒执行一次
+
+# 项目
+project: ["1000","test","79b0a888191608b5c217347676029b361"]
+
+# 地区经纬度
+region:
+  longitude: 120.4085225 # 经度
+  latitude: 36.0759435 # 纬度
+
+alarm:
+  influx:
+    postUrl: "http://10.253.253.231:9210/api/v1/alarm/submitAlert"
+    influxURL: "http://10.253.253.247:9092/kapacitor/v1"
+    dbName: "dirac_test"
+
+# 变压器负载 变压器channel：【下面带的电表数组】
+transformerLoad:
+  cron: "@every 1m" # 每隔一分钟执行一次
+#  cron: "13 * * * * *" 每分钟的第13秒执行一次
+  device: [
+    {
+      transformer: "11",
+      capacity: 800,
+      meter: ["1","2"]
+    },
+    {
+      transformer: "22",
+      capacity: 800,
+      meter: ["1","2"]
+    }
+  ]
+
+# 连续查询
+continuousQuery:
+  num: 45 #每小时数据量比较(ep_value_minute表)
+  shortTerm: 1 #单位小时（最近1小时的数据）
+  longTerm: 7 #单位天（最近7天的数据）
+
+# 抄表写入月表 channel_value_YYYYMM 失败后的重试
+channelValueRetry:
+  enable: true
+  cron: "@every 1m"
+  maxAttempts: 5          # 最多重试次数（不含首次异步执行）
+  intervalSeconds: 60     # 基础间隔秒；第 n 次失败后等待 n * intervalSeconds
+
+strategy:
+  delay: 300 # 条件策略数据有效性时间，单位秒

@@ -1,0 +1,214 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "google/api/annotations.proto";
+
+message GetRegisterTemplateReq {
+  // 厂家标识
+  string manufacturer = 1;
+}
+
+message GetRegisterTemplateRes {
+  string file = 2;
+}
+
+message RegisterDeviceReq {
+  // 网关标识
+  string gateway = 1;
+  // CSV文件
+  bytes file = 2;
+}
+
+message RegisterDeviceInfo {
+  // 设备ID
+  string id = 1;
+  // 网关标识
+  string gateway = 2;
+  // 注册状态 1 成功 2 失败
+  uint32 status = 3;
+}
+
+message RegisterDeviceRes {
+  // 消息ID
+  string messageId = 1;
+}
+
+message GetRegisterHistoryReq {
+  // 消息ID
+  string messageId = 1;
+}
+
+message GetRegisterHistory {
+  // 网关标识
+  string gateway = 2;
+  // 注册状态 1 注册成功 2 安装成功 3 注册失败 4 安装失败
+  uint32 status = 3;
+  // 备注
+  string remark = 1;
+  // 参数
+  string param = 4;
+}
+
+message GetRegisterHistoryRes {
+  repeated  GetRegisterHistory list = 1;
+}
+
+message InstallDeviceReq {
+  // 项目ID
+  string  prjId = 1;
+  // 网关标识
+  string gateway = 2;
+  // imei 地址
+  string imei = 3;
+  // 端口号
+  string port = 4;
+  // channelId
+  string channelId = 5;
+}
+
+message InstallDeviceRes {
+  // 消息ID
+  string messageId = 1;
+}
+
+message DeleteDeviceReq {
+  // channelId
+  string channelId = 2;
+}
+
+message DeleteDeviceRes {
+  // 消息ID
+  string messageId = 1;
+}
+
+message Command {
+  // 设备参数
+  string cmd = 1;
+  // 设备值
+  string value = 2;
+}
+
+message DeviceControlOneReq {
+  // 通道ID
+  string channelId = 1;
+  // 网关标识
+  string gateway = 2;
+  // 设备命令
+  Command command = 3;
+  string recordId = 4;
+}
+
+message DeviceControlOneRes {
+  // 消息ID
+  string messageId = 1;
+}
+
+message BatchDeviceControlOneReq {
+  repeated DeviceControlOneReq list = 1;
+}
+
+message GetDeviceControlHistoryReq {
+  // 消息ID
+  string messageId = 1;
+}
+
+message GetDeviceControlHistory {
+  // 通道ID
+  string channelId = 1;
+  // 控制命令
+  string command = 2;
+  // 控制值
+  string value = 3;
+  // 状态 0 未响应 1 成功 2 失败
+  int32  status = 4;
+  // 备注
+  string result = 5;
+}
+
+message GetDeviceControlHistoryRes {
+  repeated GetDeviceControlHistory list = 1;
+}
+
+message UpdateFrequencyReq {
+  // channelId
+  string channelId = 1;
+  // 时间 单位分钟
+  uint32 interval = 2;
+}
+
+message UpdateFrequencyRes {
+  // 消息ID
+  string messageId = 1;
+}
+
+// @summary 设备API
+service DeviceAPI {
+  // @summary 获取设备注册模板
+  rpc GetRegisterTemplate(GetRegisterTemplateReq) returns (GetRegisterTemplateRes) {
+    option (google.api.http) = {
+      get : '/api/v1/base/device/register/template',
+    };
+  }
+
+  // @summary 设备注册
+  rpc RegisterDevice(RegisterDeviceReq) returns (RegisterDeviceRes) {
+    option (google.api.http) = {
+      post : '/api/v1/base/device/register',
+      body:'*'
+    };
+  }
+
+  // @summary 获取注册历史
+  rpc GetRegisterHistory(GetRegisterHistoryReq) returns (GetRegisterHistoryRes) {
+    option (google.api.http) = {
+      get : '/api/v1/base/device/register/history',
+    };
+  }
+
+  // @summary 安装设备
+  rpc InstallDevice(InstallDeviceReq) returns (InstallDeviceRes) {
+    option (google.api.http) = {
+      put : '/api/v1/base/device/install',
+      body:'*'
+    };
+  }
+
+  // @summary 删除设备
+  rpc DeleteDevice(DeleteDeviceReq) returns (DeleteDeviceRes) {
+    option (google.api.http) = {
+      delete : '/api/v1/base/device/uninstall',
+    };
+  }
+
+  // @summary 单个设备控制
+  rpc DeviceControlOne(DeviceControlOneReq) returns (DeviceControlOneRes) {
+    option (google.api.http) = {
+      post : '/api/v1/base/device/control/one',
+      body:'*'
+    };
+  }
+
+  // @summary 批量设备控制
+  rpc DeviceControlBatch(BatchDeviceControlOneReq) returns (DeviceControlOneRes) {
+    option (google.api.http) = {
+      post : '/api/v1/base/device/control/batch',
+      body:'*'
+    };
+  }
+
+  // @summary 获取设备控制历史
+  rpc GetDeviceControlHistory(GetDeviceControlHistoryReq) returns (GetDeviceControlHistoryRes) {
+    option (google.api.http) = {
+      get : '/api/v1/base/device/control/history',
+    };
+  }
+
+  // @summary 修改fAgent采集的频率
+  rpc UpdateFrequency(UpdateFrequencyReq) returns (UpdateFrequencyRes) {
+    option (google.api.http) = {
+      post : '/api/v1/base/device/frequency',
+      body: '*'
+    };
+  }
+}

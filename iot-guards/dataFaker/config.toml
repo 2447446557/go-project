@@ -1,0 +1,30 @@
+# log level
+# support str:
+#"DEBU","INFO","NOTI","WARN","ERRO","CRIT","PANI","FATA"
+log="INFO"
+# 缓存时间，单位：分钟（默认值5分钟）
+# 最小1分钟；
+cacheExperiedMinutes = 5
+
+# influx配置
+[flux]
+host = "http://10.253.253.247:8086"
+user = ""
+password = ""
+dbname = "rwhsl_test"
+interval=50
+
+# Database配置
+[database]
+    link  = "mysql:root:ZhongHTK0701@tcp(10.253.253.247:3306)/data_faker"
+    charset   = "utf8mb4" #数据库编码
+    debug = true
+    dryRun = false #空跑
+    maxIdle      = "10" #连接池最大闲置的连接数
+    maxOpen     = "10" #连接池最大打开的连接数
+    maxLifetime  = "30" #(单位秒)连接对象可重复使用的时间长度
+    # Database logger.
+    [database.logger]
+        Path   = "./data/log/data_faker/sql"
+        Level  = "all"
+        Stdout = true

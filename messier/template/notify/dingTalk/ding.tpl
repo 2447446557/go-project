@@ -1,0 +1,9 @@
+### 通知报警
+- 通讯名称：{{.comm_name}}
+- 通讯类型：{{.comm_type}}
+- 采集串口名：{{.coll_name}}
+- 采集站号：{{.node_name}}
+- 请求内容：{{.request}}
+- 返回内容：{{.response}}
+- channel：{{.channel}}
+- 发生时间：{{.created_at}}

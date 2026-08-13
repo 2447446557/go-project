@@ -1,0 +1,8 @@
+.DS_Store
+ant.db
+conf.yml
+logs
+ant-build
+ant-release
+.idea
+ant

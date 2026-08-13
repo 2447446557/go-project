@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "google/api/annotations.proto";
+
+message ConditionList {
+  // 条件（>, <, =, <=, >=）
+  string condition = 1;
+  // 值
+  float conditionVal = 2;
+}
+
+message RuleSetReq {
+  // channel
+  repeated string channelIds = 1;
+  // 字段code
+  string paramCode = 2;
+  // 告警条件
+  repeated ConditionList conditionList = 3;
+  // 规则id
+  string ruleId = 4;
+  // 开始时间
+  int64 startTime = 5;
+  // 结束时间
+  int64 endTime = 6;
+}
+
+message RuleSetRes {
+}
+
+message RuleDeleteReq {
+  // ruleId
+  string ruleId = 1;
+  // channel
+  repeated string channelIds = 2;
+}
+
+message RuleDeleteRes {
+
+}
+
+service AlarmRuleAPI {
+  // @summary 设置告警规则
+  rpc AlarmRuleSet(RuleSetReq) returns (RuleSetRes) {
+    option (google.api.http) = {
+      post : '/api/v1/alarm/rule',
+      body : '*'
+    };
+  }
+
+  // @summary 删除告警规则
+  rpc AlarmRuleDelete(RuleDeleteReq) returns (RuleDeleteRes) {
+    option (google.api.http) = {
+      delete : '/api/v1/alarm/rule',
+      body : '*'
+    };
+  }
+}

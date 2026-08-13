@@ -1,0 +1,97 @@
+
+# log level
+# support str:
+#"DEBU","INFO","NOTI","WARN","ERRO","CRIT","PANI","FATA"
+logLevel="INFO"
+
+# 落盘周期 单位秒
+interval=5
+
+# mysql配置
+[mysql]
+enable = 1
+host = "10.253.253.247:3306"
+user = "root"
+password = "ZhongHTK0701"
+dbname = "dirac_dev"
+table = "data_lost"
+
+# mqtt 配置
+[mqtt]
+enable=1
+broker="mqtt://10.253.253.247:1883"
+clientId="sttAgent-231-test"
+#dataTopic=["gateWayServerStatus/+","theme/device/offline/+/req","theme/device/realTimeData/test/res"]
+dataTopic=["theme/device/realTimeData/test/res","theme/device/offline/+/req","theme/device/online/+/req"]
+clientCount=5
+userName="use1"
+password="password1"
+
+# influx配置
+[flux]
+enable=true
+host = "http://10.253.253.248:8086"
+user = ""
+password = ""
+dbname = "test_1"
+
+# influx backup配置
+bakEnable = 0
+bakHost = "http://127.0.0.1:8086"
+bakUser = ""
+bakPassword = ""
+bakDbname = "bakdb"
+
+[influxdb3]
+    enable = true
+    host = "http://10.253.110.205:8181"
+    token = "apiv3_rWv4RthSoq8JF5ZiKOiDEm4omyRXOjf_OGnnbMgFmFZLEsMWCu66wm31qimPjfw4v87GH0X_ILCbKAv0wauNMQ"
+    database = "dirac_2d"
+
+# nsq消息服务配置
+[nsq]
+enable = 0
+addr = "http://127.0.0.1:4151"
+saveProd = true
+topic ="realTimeData"
+saveProject = "true"
+saveTest = "true"
+testTopic = "TestData"
+
+# 最新数据存储服务配置
+[redis]
+enable = 1
+projectEnable = 1
+    [redis.default]
+    address = "127.0.0.1:6379"
+    db = 2
+    [redis.message]
+    address = "127.0.0.1:6379"
+    db = 1
+
+# 数据落盘成功后，通过centrifuge发送
+# 数据状态变化时，通过centrifuge发送
+[message]
+dataEnable = 0
+statusEnable = 0
+ip = "10.253.253.248:8000"
+user = "micn-dev"
+secret = "f4a1409e-d934-49d1-b081-1285b4dfd6a0"
+    [message.topic]
+    dataTopic = "dev:device:data:new"
+    stChangeTopic = "dev:device:st:change"
+    scChangeTopic = "dev:device:sc:change"
+    sfChangeTopic = "dev:device:sf:change"
+
+# 青岛运维配置项目id
+[ops]
+enable = 1
+    [ops.code]
+    "621156c3044846c8a683a7102e2b6beb"="80"
+    "test"="1"
+
+[project]
+enable = true
+    [project.database]
+    "project_test1"="db_test1"
+    "project_test2"="db_test2"

@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package v1;
+option go_package = "dirac/api/v1;v1";
+import "google/api/annotations.proto";
+
+message EmptyReq {}
+message EmptyRes{}
+
+
+message  GetManufacturerReq {}
+
+
+message GetManufacturerInfo {
+  // 生产厂家ID
+  uint32 id = 1;
+  // 厂家名称
+  string name = 2;
+  // 厂家标识
+  string flag = 3;
+}
+
+message GetManufacturerRes {
+  repeated GetManufacturerInfo list = 1;
+}
+
+message CreateManufacturerReq {
+  // 名称
+  string name = 1;
+  // 标识
+  string flag = 2;
+}
+
+message CreateManufacturerRes {}
+
+// @summary 基础配置API
+service BaseAPI {
+  // @summary 获取云网关列表
+  rpc GetManufacturer(GetManufacturerReq) returns (GetManufacturerRes) {
+    option (google.api.http) = {
+      get : '/api/v1/base/manufacturer/list',
+    };
+  }
+
+  // @summary 新增云网关
+  rpc CreateManufacturer(CreateManufacturerReq) returns (CreateManufacturerRes) {
+    option (google.api.http) = {
+      post : '/api/v1/base/manufacturer',
+      body:'*'
+    };
+  }
+}

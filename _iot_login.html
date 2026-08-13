@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物联网定义表 V2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-modern fixed-top">
+    <div class="container-fluid container-lg">
+      <a class="navbar-brand fw-600" href="/device-types">物联网定义表</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="展开菜单">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/device-types">设备类型</a>
+          </li>
+          
+        </ul>
+        <ul class="navbar-nav">
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/login">登录</a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+    
+<div class="row justify-content-center">
+  <div class="col-12 col-md-5 col-lg-4">
+    <div class="card login-card">
+      <div class="card-body p-4">
+        <h5 class="card-title text-center mb-4">物联网定义表 · 登录</h5>
+        
+        <form method="post" action="/login">
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input type="text" name="username" class="form-control" placeholder="请输入用户名" autocomplete="username" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input type="password" name="password" class="form-control" placeholder="请输入密码" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">登录</button>
+        </form>
+        <p class="text-muted small mt-3 mb-0 text-center">登录后可进行新建、编辑、删除、发布等修改操作</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
