@@ -24,6 +24,7 @@ type Config struct {
 // Client InfluxDB 1.x 长连接客户端。
 type Client struct {
 	config   influx.HTTPConfig
+	database string
 	cli      influx.Client
 	mu       sync.RWMutex
 	stopCh   chan struct{}
@@ -40,8 +41,9 @@ func New(ctx context.Context, cfg Config) *Client {
 			Password: cfg.Password,
 			Timeout:  cfg.Timeout,
 		},
-		stopCh:  make(chan struct{}),
-		reconCh: make(chan struct{}, 1),
+		database: cfg.Database,
+		stopCh:   make(chan struct{}),
+		reconCh:  make(chan struct{}, 1),
 	}
 	if c.config.Timeout == 0 {
 		c.config.Timeout = 30 * time.Second
@@ -141,6 +143,11 @@ func (c *Client) Query(q influx.Query) (*influx.Response, error) {
 		return nil, nil
 	}
 	return c.cli.Query(q)
+}
+
+// QueryString 按 SQL 字符串执行查询。
+func (c *Client) QueryString(sql string) (*influx.Response, error) {
+	return c.Query(influx.NewQuery(sql, c.database, ""))
 }
 
 // WritePoint 写入单个数据点。

@@ -57,7 +57,7 @@ func mqttBroker(ctx context.Context, cfg *config.Config) *mqtt.Server {
 			listenerConfig = &listeners.Config{TLSConfig: tlsConfig}
 		}
 	}
-	log.Warn("err.Error()")
+	log.Warn(err.Error())
 	// add tcp listener
 	tcp := listeners.NewTCP("tcp", cfg.Mqtt.TCP, listenerConfig)
 	onError(server.AddListener(tcp), "add tcp listener")

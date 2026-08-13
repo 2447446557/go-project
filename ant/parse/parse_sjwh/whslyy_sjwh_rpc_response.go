@@ -15,7 +15,10 @@ import (
 // 接收完成保存后，同时给平台反馈的信号
 
 func RpcResponse(ctx context.Context, topic string, payload []byte) ([]byte, bool) {
-	deviceId := topic[strings.LastIndex(topic, "/")+1:]
+	deviceId := ""
+	if idx := strings.LastIndex(topic, "/"); idx >= 0 && idx < len(topic)-1 {
+		deviceId = topic[idx+1:]
+	}
 	for _, d := range Device {
 		if deviceId == d.Id {
 			cData := parseControlResponse(payload)

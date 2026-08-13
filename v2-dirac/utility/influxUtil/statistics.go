@@ -21,7 +21,7 @@ var (
 		ChannelDataDay:    "channel_data_day",
 		ChannelDataMinute: "channelDataMinute",
 		HourSuffix:        "_hour",
-		MinuteSuffix:      "_hour2",
+		MinuteSuffix:      "_minute2",
 	}
 )
 

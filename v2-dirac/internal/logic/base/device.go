@@ -1,6 +1,5 @@
 package base
 
-import "C"
 import (
 	"bytes"
 	"context"
@@ -39,14 +38,15 @@ func Device() *sDevice {
 func (c *sDevice) GetRegisterTemplate(ctx context.Context, req *v1.GetRegisterTemplateReq) (*v1.GetRegisterTemplateRes, error) {
 	path := gfile.SelfDir() + "/resource/template/device/" + req.Manufacturer + ".csv"
 	file, err := gfile.Open(path)
-	defer file.Close()
 	if err != nil {
 		glog.Errorf(ctx, "open %v fail,err:%v", path, err)
 		return nil, gerror.New("未找到设备模板")
 	}
+	defer file.Close()
 
+	// 返回模板文件名（避免泄露服务器本地路径）
 	return &v1.GetRegisterTemplateRes{
-		File: path,
+		File: req.Manufacturer + ".csv",
 	}, nil
 }
 

@@ -212,8 +212,11 @@ func GetAllCq(ctx context.Context) (result map[string]string, hourMeasurements [
 			continue
 		}
 		for _, v := range value.Values {
+			if len(v) < 2 {
+				continue
+			}
 			cq := gconv.String(v[1])
-			if len(v) < 2 || (!strings.Contains(cq, influxUtil.S.HourSuffix) && !strings.Contains(cq, "_ep_value_minute")) {
+			if !strings.Contains(cq, influxUtil.S.HourSuffix) && !strings.Contains(cq, "_ep_value_minute") {
 				continue
 			}
 			index := gstr.Pos(cq, "FROM")
